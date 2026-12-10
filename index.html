@@ -412,6 +412,81 @@ html.dark #dash main{--lg-fill:rgba(150,190,245,.08);--lg-line:rgba(170,205,250,
 .hs-drag{cursor:grab}
 .hs-drag.dragging{cursor:grabbing!important;scroll-snap-type:none!important;user-select:none}
 .hs-drag.dragging *{pointer-events:none}
+/* ===== MOBILE V12: ringkas, ikon proporsional, tabel jadi kartu ===== */
+@media(max-width:767px){
+ html body{font-size:14px}
+ #dash{padding:8px 8px calc(86px + env(safe-area-inset-bottom,0px))!important}
+ /* header ringkas */
+ #dash header.sticky{top:6px!important;height:50px!important;margin-bottom:10px;gap:6px;padding:0 8px!important}
+ #dash #meAv{width:34px!important;height:34px!important;font-size:14px}
+ #dash header.sticky button:not(#meAv){width:34px!important;height:34px!important}
+ #dash header.sticky button svg,.themeBtn svg{width:17px!important;height:17px!important}
+ #dash #search{max-width:none!important;flex:1;min-width:0;height:36px;font-size:14px;padding-top:0!important;padding-bottom:0!important}
+ /* dock navigasi bawah: tidak menutupi konten, tidak melebar */
+ #dash #side{left:8px!important;right:8px!important;bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;translate:none!important;width:auto!important;max-width:none;padding:6px 8px;border-radius:22px;justify-content:space-between;gap:2px;scrollbar-width:none;scroll-snap-type:x proximity}
+ #side::-webkit-scrollbar{display:none}
+ #side nav{gap:2px;flex:1;justify-content:space-between}
+ #side .nav,#side .side-btn{width:40px!important;height:40px;flex:none;scroll-snap-align:center}
+ #side .nav svg,#side .side-btn svg{width:20px!important;height:20px!important}
+ #side .nav.on{background:var(--g-acc)!important;color:#fff!important;box-shadow:0 6px 14px -6px rgba(47,107,216,.8);transform:none}
+ #side .side-foot{padding:0 0 0 4px!important;border-left:1px solid var(--g-line)!important;margin-left:2px}
+ #side .side-foot .side-btn:first-child{display:none}
+ /* panel utama: satu lapis saja, lebar maksimal */
+ #dash main{padding:12px!important;border-radius:20px;min-height:0}
+ #dash main section.bg-white{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none;padding:0!important}
+ #dash main>section{scroll-margin-top:70px}
+ #dash main .pin,#dash main .pin.stuck{position:static!important;padding:0!important;margin:0 0 10px!important;background:none;border:0;box-shadow:none;backdrop-filter:none}
+ #dash main .pin.stuck p{display:block}
+ .hz-sticky{position:static!important;overflow:visible!important}
+ .hz-bar{display:none}
+ /* judul & tombol aksi */
+ #dash .pagehead h1,#dash main section.bg-white h2:first-of-type,#dash main section h2.text-2xl{font-size:1.3rem!important;letter-spacing:-.02em}
+ #dash .pagehead{gap:8px}
+ #dash .pagehead>div:last-child{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+ .btn-p,.btn-o,#dash main .btn{min-height:42px;font-size:13.5px;padding:.5rem .9rem!important;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+ /* filter jadi chip yang bisa digeser */
+ #filters{flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto;width:100%;margin:0 -2px;padding:2px;scrollbar-width:none}
+ #filters::-webkit-scrollbar{display:none}
+ #filters>button{flex:none;white-space:nowrap;padding:.45rem .9rem!important;font-size:13px}
+ /* input */
+ #dash main input:not([type=checkbox]),#dash main select{height:42px;font-size:16px;max-width:none!important;min-width:0!important;width:100%}
+ /* ringkasan angka 2 kolom */
+ #dash .stats{grid-template-columns:1fr 1fr!important;gap:8px!important}
+ #dash .stat{padding:12px!important;border-radius:16px!important}
+ #dash .stat-h{font-size:12px;gap:6px}
+ #dash .stat-h svg{width:24px!important;height:24px!important;padding:5px;flex:none}
+ #dash .stat-v{font-size:1.35rem;margin-top:4px}
+ #dash .stat.key{grid-column:1/-1}
+ #dash .od{padding:12px 12px 4px 22px}
+ .od-row{padding:8px 0}.od-due{text-align:left;min-width:0}
+ #dash main .bg-white:not(section){padding:14px!important;border-radius:18px!important}
+ /* katalog: daftar vertikal, gambar/QR kecil */
+ .hz #cards,#cards{display:grid!important;grid-template-columns:1fr!important;width:auto!important;transform:none!important;gap:12px;padding:0}
+ .hz #cards>*,.hz.native #cards>*{width:auto!important}
+ #cards img,#cards canvas,#cards svg.qr{max-height:130px;width:100%;object-fit:contain}
+ #cards>*{border-radius:18px!important}
+ #cards button{min-height:42px}
+ /* penyewa: kartu geser lebih lebar */
+ #custGrid>button{flex-basis:88%}
+ /* tabel -> kartu */
+ #dash main .overflow-x-auto{overflow:visible;border:0;background:none;border-radius:0}
+ #dash main table,#dash main tbody{display:block;min-width:0!important;width:100%}
+ #dash main thead{display:none}
+ #dash main tbody tr:not(.hidden):not([hidden]){display:block;margin:0 0 10px;padding:10px 12px;border:1px solid var(--g-line)!important;border-radius:16px;background:var(--g-card)}
+ #dash main tbody td{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:5px 0!important;white-space:normal;text-align:right;word-break:break-word;border:0}
+ #dash main tbody td::before{content:attr(data-label);flex:none;max-width:42%;font-size:12px;font-weight:600;color:var(--g-mut);text-align:left}
+ #dash main tbody td:not([data-label])::before{display:none}
+ #dash main tbody td:first-child{justify-content:flex-start;text-align:left;font-weight:700;font-size:15px;padding-bottom:7px!important;border-bottom:1px dashed var(--g-line);margin-bottom:3px}
+ #dash main tbody td:first-child::before{display:none}
+ #dash main tbody td[colspan]{display:block;text-align:left}
+ #dash main tbody td[colspan]::before{display:none}
+ #dash main tbody td:last-child:not([data-label]){justify-content:flex-end;gap:8px;flex-wrap:wrap;padding-top:8px!important}
+ #dash main tbody td:empty{display:none}
+ #dash main tbody td button,#dash main tbody td a.btn{min-height:36px}
+ #dash main tr.late{box-shadow:inset 4px 0 0 #DC2626}
+ /* modal muat layar */
+ #modal>*,#cmodal>*,#fmodal>*{max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px)}
+}
 </style>
 </head>
 <body>
@@ -1394,6 +1469,14 @@ function init(){
 init();
 new MutationObserver(()=>{document.querySelectorAll('#dash main .overflow-x-auto').forEach(t=>drag(t,true))}).observe(document.querySelector('#dash main')||document.body,{childList:true,subtree:true});
 })();
+</script>
+<script>
+/* label sel tabel untuk tampilan kartu di mobile */
+(function(){var main=document.querySelector('#dash main'),w;if(!main)return;
+function lab(t){var h=[].map.call(t.querySelectorAll('thead th'),function(x){return x.textContent.trim()});if(!h.length)return;
+t.querySelectorAll('tbody tr').forEach(function(r){var i=0;[].forEach.call(r.children,function(c){if(c.colSpan>1){i+=c.colSpan;return}if(!c.dataset.label&&h[i])c.dataset.label=h[i];i++})})}
+function run(){main.querySelectorAll('table').forEach(lab)}
+new MutationObserver(function(){clearTimeout(w);w=setTimeout(run,60)}).observe(main,{childList:true,subtree:true});run()})();
 </script>
 </body>
 </html>
