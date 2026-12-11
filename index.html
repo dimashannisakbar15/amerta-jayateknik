@@ -631,7 +631,7 @@ html.dark #dash #search,html.dark #dash main input[type=search]{background-image
       <div class="amerta-bg" aria-hidden="true"><svg class="amerta-logo" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><g class="gear"><path fill-rule="evenodd" d="M84.93,22.45 L88.79,8.69 L111.21,8.69 L115.07,22.45 L125.72,25.30 L135.95,15.31 L155.37,26.53 L151.83,40.38 L159.62,48.17 L173.47,44.63 L184.69,64.05 L174.70,74.28 L177.55,84.93 L191.31,88.79 L191.31,111.21 L177.55,115.07 L174.70,125.72 L184.69,135.95 L173.47,155.37 L159.62,151.83 L151.83,159.62 L155.37,173.47 L135.95,184.69 L125.72,174.70 L115.07,177.55 L111.21,191.31 L88.79,191.31 L84.93,177.55 L74.28,174.70 L64.05,184.69 L44.63,173.47 L48.17,159.62 L40.38,151.83 L26.53,155.37 L15.31,135.95 L25.30,125.72 L22.45,115.07 L8.69,111.21 L8.69,88.79 L22.45,84.93 L25.30,74.28 L15.31,64.05 L26.53,44.63 L40.38,48.17 L48.17,40.38 L44.63,26.53 L64.05,15.31 L74.28,25.30 Z M100,33 a67,67 0 1,0 0.01,0 Z"/><circle cx="100" cy="100" r="59"/></g><g class="tri"><polyline points="100.00,50.00 92.35,63.26 86.59,64.84 91.75,72.71 82.35,72.19 87.50,80.07 78.10,79.55 83.26,87.42 73.86,86.90 79.02,94.78 69.62,94.26 74.77,102.13 65.38,101.61 70.53,109.48 61.13,108.96 62.65,114.74 55.00,128.00"/><polyline points="100.00,50.00 107.65,63.26 106.13,69.04 115.53,68.52 110.38,76.39 119.77,75.87 114.62,83.74 124.02,83.22 118.86,91.10 128.26,90.58 123.10,98.45 132.50,97.93 127.35,105.81 136.75,105.29 131.59,113.16 137.35,114.74 145.00,128.00"/><polyline points="55.00,128.00 70.30,128.00 74.54,132.20 78.79,123.80 83.03,132.20 87.27,123.80 91.51,132.20 95.76,123.80 100.00,132.20 104.24,123.80 108.49,132.20 112.73,123.80 116.97,132.20 121.21,123.80 125.46,132.20 129.70,128.00 145.00,128.00"/></g></svg></div>
       <section id="dashboard" class="space-y-4">
         <div class="pagehead"><div><h1>Ringkasan operasional</h1><p class="text-slate-500 text-sm">Status alat, tagihan, dan penyewaan yang perlu ditindaklanjuti.</p></div>
-          <div class="flex flex-wrap gap-2"><button onclick="addInv()" class="btn btn-p">Catat penyewaan</button><button onclick="addServis()" class="btn btn-o">Catat servis</button></div></div>
+          <div class="flex flex-wrap gap-2"><button onclick="sewaBaru()" class="btn btn-p">Catat penyewaan</button><button onclick="addServis()" class="btn btn-o">Catat servis</button></div></div>
         <div id="overduePanel" class="hidden" role="alert"></div>
         <div class="stats">
           <div class="stat"><div class="stat-h"><span>Alat tersedia</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 9.4 7.5 4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></div><p class="stat-v"><span class="count" data-k="avail" data-to="0">0</span><small>unit</small></p></div>
@@ -648,7 +648,7 @@ html.dark #dash #search,html.dark #dash main input[type=search]{background-image
 
       <section id="katalog">
         <div class="flex flex-wrap items-end justify-between gap-3 mb-4"><div><h2 class="text-2xl font-extrabold">Katalog Alat Sewa</h2><p class="text-slate-500 text-sm">Pilih alat dan sewa langsung.</p></div>
-          <div class="flex flex-wrap justify-end gap-2 text-sm font-semibold" id="filters"><button onclick="addItem()" class="admin-only btn px-4 py-2 rounded-full bg-[#F59E0B] text-[#0F172A] font-bold">Tambah alat</button><button data-f="all" class="f px-4 py-2 rounded-full bg-[#0F172A] text-white">Semua</button><button data-f="Tersedia" class="f px-4 py-2 rounded-full bg-white border">Tersedia</button><button data-f="Disewa" class="f px-4 py-2 rounded-full bg-white border">Disewa</button></div></div>
+          <div class="flex flex-wrap justify-end gap-2 text-sm font-semibold" id="filters"><button onclick="sewaBaru()" class="btn px-4 py-2 rounded-full bg-[#0F172A] text-white font-bold">Sewa barang</button><button onclick="addItem()" class="admin-only btn px-4 py-2 rounded-full bg-[#F59E0B] text-[#0F172A] font-bold">Tambah alat</button><button data-f="all" class="f px-4 py-2 rounded-full bg-[#0F172A] text-white">Semua</button><button data-f="Tersedia" class="f px-4 py-2 rounded-full bg-white border">Tersedia</button><button data-f="Disewa" class="f px-4 py-2 rounded-full bg-white border">Disewa</button></div></div>
         <input id="katSearch" type="search" placeholder="Cari nama alat atau status…" class="mb-5 w-full max-w-sm px-4 py-2.5 rounded-xl bg-white border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#F59E0B] text-sm">
         <div id="cards" class="grid sm:grid-cols-2 xl:grid-cols-4 gap-5"></div>
       </section>
@@ -681,9 +681,10 @@ html.dark #dash #search,html.dark #dash main input[type=search]{background-image
 
       <section id="invoice" class="bg-white rounded-2xl border border-slate-100 p-6">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-4"><h2 class="text-2xl font-extrabold">Invoice dan penyewaan aktif</h2><div class="flex items-center gap-2"><span id="apiState" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-slate-100 text-slate-500">Menghubungkan API…</span><button onclick="addInv()" class="btn px-4 py-2.5 rounded-xl bg-[#F59E0B] text-[#0F172A] text-sm font-bold">Buat invoice</button><button onclick="exportXlsx()" class="admin-only btn px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold hover:bg-slate-50">Ekspor Excel</button></div></div>
+        <div class="flex gap-2 mb-3 text-sm font-semibold"><button id="invTabSewa" onclick="setInvTab('sewa')" class="btn px-4 py-2 rounded-full">Invoice Sewa</button><button id="invTabServis" onclick="setInvTab('servis')" class="btn px-4 py-2 rounded-full">Invoice Servis</button></div>
         <input id="invSearch" type="search" placeholder="Cari no. invoice, penyewa, proyek, barang, atau status…" class="mb-4 w-full max-w-md px-4 py-2.5 rounded-xl bg-slate-100 focus:outline-none focus:ring-2 focus:ring-[#F59E0B] text-sm">
         <div class="overflow-x-auto"><table class="w-full text-sm text-left min-w-[760px]">
-          <thead class="text-slate-500 border-b"><tr><th class="py-3 pl-6">No. Invoice</th><th>Jenis / Proyek</th><th>Barang</th><th>Durasi</th><th>Total</th><th>Status</th><th></th></tr></thead>
+          <thead class="text-slate-500 border-b"><tr><th class="py-3 pl-6">No. Invoice</th><th>Proyek</th><th id="invThB">Barang</th><th id="invThD">Durasi</th><th>Total</th><th>Status</th><th></th></tr></thead>
           <tbody id="rows"></tbody></table></div>
       </section>
       <section id="kalender" class="bg-white rounded-2xl border border-slate-100 p-6">
@@ -1013,18 +1014,24 @@ function cards(f,q){syncStock();
       ${adm?`<div class="mt-2 flex justify-center gap-4"><button onclick="editStok(${i})" class="text-xs font-semibold text-slate-500 hover:text-[#0F172A]">Atur stok</button><button onclick="editItem(${i})" class="text-xs font-semibold text-slate-500 hover:text-[#0F172A]">Edit alat &amp; foto</button></div>`:''}</div></div>`).join('')||'<p class="text-slate-500">Tidak ada alat ditemukan.</p>';
 }
 function mkInv(o){const v={no:nextNo(),t:o.t||'',pr:o.pr||'',b:o.b,n:o.qty||1,d:o.dur||1,h:o.h,l:!!o.lunas,tg:today(),ts:Date.now(),by:me?me.nama:'',dt:'%',dv:0,nt:'',auto:1};invs.unshift(v);return v}
-function sewa(i){const x=items[i],adm=isAdm(),nama=x.n,st=stockOf(x);
-  if(st.av<1)return toast('Stok '+nama+' habis');
-  formModal('Sewa – '+esc(nama),[{k:'t',l:'Nama penyewa (opsional)',opt:1},{k:'pr',l:'Proyek (opsional)',opt:1},{k:'n',l:'Jumlah unit',t:'number',v:1},{k:'d',l:'Durasi (hari)',t:'number',v:1},...(adm?[{k:'st',l:'Status pembayaran',o:['Belum Lunas','Lunas']}]:[])],d=>{
-    const qty=Math.max(1,Math.floor(+d.n)||1),dur=Math.floor(+d.d),lunas=adm&&d.st==='Lunas';
+function sewa(i){sewaBaru(items[i].n)}
+function sewaBaru(pre){const adm=isAdm(),av=items.map(x=>({x,st:stockOf(x)})).filter(o=>o.st.av>0);
+  if(!av.length)return toast('Belum ada alat yang tersedia untuk disewa');
+  const lab=o=>o.x.n+' · ready '+o.st.av+' · '+rp(o.x.p)+'/hari';CB.opts=av.map(lab);
+  const o0=pre&&av.find(o=>o.x.n===pre);
+  if(pre&&!o0)return toast('Stok '+pre+' habis');
+  formModal('Sewa Barang',[{k:'b',l:'Barang yang disewa (ketik untuk mencari)',srch:1,v:o0?lab(o0):''},{k:'t',l:'Nama penyewa (opsional)',opt:1},{k:'pr',l:'Proyek (opsional)',opt:1},{k:'n',l:'Jumlah unit',t:'number',v:1},{k:'d',l:'Durasi (hari)',t:'number',v:1},...(adm?[{k:'st',l:'Status pembayaran',o:['Belum Lunas','Lunas']}]:[])],d=>{
+    const q=String(d.b||'').trim().toLowerCase(),o=av.find(o=>lab(o).toLowerCase()===q)||(()=>{const m=av.filter(o=>lab(o).toLowerCase().includes(q));return q&&m.length===1?m[0]:null})();
+    if(!o)return 'Pilih barang dari daftar (ketik lalu pilih salah satu hasil).';
+    const x=o.x,qty=Math.max(1,Math.floor(+d.n)||1),dur=Math.floor(+d.d),lunas=adm&&d.st==='Lunas';
     if(!(dur>=1))return 'Durasi minimal 1 hari.';
-    if(!lunas&&qty>stockOf(x).av)return 'Stok ready '+nama+' hanya '+stockOf(x).av+' unit.';
-    const v=mkInv({b:nama,h:x.p,qty,dur,t:(d.t||'').trim(),pr:(d.pr||'').trim(),lunas});
-    GRP.add(gkey(v.t));syncStock(1);saveInvs();saveItems();refInv();cards('all',$('#search').value.toLowerCase());
-    toast('Sewa dicatat · invoice '+v.no+' dibuat otomatis');
+    if(!lunas&&qty>stockOf(x).av)return 'Stok ready '+x.n+' hanya '+stockOf(x).av+' unit.';
+    const v=mkInv({b:x.n,h:x.p,qty,dur,t:(d.t||'').trim(),pr:(d.pr||'').trim(),lunas});
+    GRP.add(gkey(v.t));invTab='sewa';syncStock(1);saveInvs();saveItems();refInv();custRows();cards('all',$('#search').value.toLowerCase());
+    toast('Sewa dicatat · invoice sewa '+v.no+' dibuat otomatis');
     sync('tambahInvoice',{no:v.no,penyewa:v.t,proyek:v.pr,barang:v.b,jumlah:v.n,durasi:v.d,harga:v.h,tanggal:v.tg,lunas:v.l});
-    apiPost({action:'sewa',alat:nama,tanggal:new Date().toISOString(),oleh:me?me.email:''}).catch(()=>{})},
-    'Simpan sewa','Invoice dibuat otomatis · '+rp(x.p)+' / hari · ready '+st.av+' unit.')}
+    apiPost({action:'sewa',alat:x.n,tanggal:new Date().toISOString(),oleh:me?me.email:''}).catch(()=>{})},
+    'Simpan sewa','Invoice sewa dibuat otomatis saat disimpan.')}
 
 /* SERVIS */
 const SST=['Antrian','Dikerjakan','Selesai'],SCL={Antrian:'bg-slate-200 text-slate-700',Dikerjakan:'bg-amber-100 text-amber-700',Selesai:'bg-emerald-100 text-emerald-700'};
@@ -1035,7 +1042,7 @@ function addServis(){const adm=isAdm();formModal('Tambah Servis Alat',[{k:'a',l:
   const st=adm?d.s:'Antrian',im=phArr(d),v={a:d.a.trim(),k:d.k.trim(),t:today(),b:+d.b||0,s:st,done:st==='Selesai'?Date.now():0,img:im[0]||'',imgs:im,by:me?me.nama:''};
   servis.unshift(v);
   const iv=mkInv({b:skey(v),h:v.b,qty:1,dur:1,t:(d.t||'').trim(),lunas:adm&&d.st==='Lunas'});GRP.add(gkey(iv.t));
-  saveServis();saveInvs();servisRows();refInv();toast('Servis dicatat · invoice '+iv.no+' dibuat otomatis');
+  invTab='servis';saveServis();saveInvs();servisRows();refInv();toast('Servis dicatat · invoice '+iv.no+' dibuat otomatis');
   sync('tambahServis',{alat:v.a,pekerjaan:v.k,biaya:v.b,status:st,invoice:iv.no})},'Simpan',adm?'Invoice dibuat otomatis saat disimpan.':'Invoice dibuat otomatis. Status pengerjaan & pembayaran diatur oleh admin.')}
 function editServis(i){if(!isAdm())return toast('Hanya admin yang dapat mengubah data');const v=servis[i],old=skey(v);
   formModal('Edit Servis Alat',[{k:'a',l:'Nama alat',v:v.a},{k:'k',l:'Pekerjaan / keluhan',v:v.k},{k:'b',l:'Estimasi biaya (Rp)',t:'number',v:v.b},{k:'s',l:'Status',o:SST,v:v.s},{photo:1,vs:imgsOf(v)}],d=>{
@@ -1145,7 +1152,7 @@ function addInv(pre,fromSewa){const adm=isAdm();
     const g=adm?pDisc(d,dur*qty*o.h):{dt:'%',dv:0};if(g.e)return g.e;
     const v={no:nextNo(),t:(d.t||'').trim(),pr:(d.pr||'').trim(),b:o.b,n:qty,d:dur,h:o.h,l:lunasNow,tg:today(),ts:Date.now(),by:me?me.nama:'',dt:g.dt,dv:g.dv,nt:(d.nt||'').trim()};
     const was=o.it?o.it.s:'';
-    invs.unshift(v);syncStock(1);saveInvs();saveItems();GRP.add(gkey(v.t));refInv();cards('all',$('#search').value.toLowerCase());toast('Invoice '+v.no+' dibuat'+(o.it?' · stok ready '+o.b+': '+stockOf(o.it).av:''));
+    invs.unshift(v);invTab=isSrv(v)?'servis':'sewa';syncStock(1);saveInvs();saveItems();GRP.add(gkey(v.t));refInv();cards('all',$('#search').value.toLowerCase());toast('Invoice '+v.no+' dibuat'+(o.it?' · stok ready '+o.b+': '+stockOf(o.it).av:''));
     sync('tambahInvoice',{no:v.no,penyewa:v.t,proyek:v.pr,barang:v.b,jumlah:v.n,durasi:v.d,harga:v.h,diskon:v.dv,tipeDiskon:v.dt,tanggal:v.tg,catatan:v.nt,lunas:v.l})},'Buat','No. invoice otomatis: <b>'+nextNo()+'</b><br>Nama penyewa boleh dikosongkan. Stok alat berkurang otomatis dan kembali saat invoice lunas / alat dikembalikan.'+(adm?'':'<br>Status pembayaran dan diskon diatur oleh admin.'))}
 function editDisc(i){if(!isAdm())return toast('Hanya admin yang dapat mengubah data');const v=invs[i],sub=v.d*v.h*qOf(v);
   formModal('Edit Diskon',[{k:'dt',l:'Jenis diskon',o:DT,v:v.dt==='Rp'?DT[1]:DT[0]},{k:'dv',l:'Nilai diskon',t:'number',v:+v.dv||0,opt:1}],d=>{
@@ -1156,15 +1163,20 @@ function delInv(i){if(!isAdm())return toast('Hanya admin yang dapat menghapus');
   formModal('Hapus invoice?',[],()=>{invs.splice(i,1);syncStock(1);saveInvs();refInv();cards('all',$('#search').value.toLowerCase());toast('Invoice dihapus');sync('hapusInvoice',{no:v.no})},'Hapus','Invoice <b>'+esc(v.no)+'</b> a/n '+esc(cn(v))+' akan dihapus permanen.')}
 const GRP=new Set(),gkey=n=>String(n||'').toLowerCase().replace(/[.,]/g,' ').replace(/\s+/g,' ').trim(),cn=v=>String(v.t||'').trim()||'Tanpa nama';
 function grpTog(k){GRP.has(k)?GRP.delete(k):GRP.add(k);refInv()}
-function rows(q=''){const adm=isAdm(),ACT=new Map(activeRentals().map(x=>[x.i,x])),q2=$('#invSearch').value.trim().toLowerCase(),srch=!!(q||q2),G=new Map();
-  invs.forEach((v,i)=>{const t=[v.no,v.t,v.pr,v.b,v.nt,v.tg,v.l?'lunas':'belum lunas'].join(' ').toLowerCase();if(!(t.includes(q)&&t.includes(q2)))return;const k=gkey(v.t);if(!G.has(k))G.set(k,{k,n:cn(v),l:[]});G.get(k).l.push({v,i})});
+let invTab='sewa';
+function setInvTab(t){invTab=t;refInv()}
+function invTabsUpd(){const ns=invs.filter(isSrv).length,nr=invs.length-ns,S=invTab==='servis',on='btn px-4 py-2 rounded-full bg-[#0F172A] text-white',off='btn px-4 py-2 rounded-full bg-white border';
+  const a=$('#invTabSewa'),b=$('#invTabServis');if(!a)return;a.className=S?off:on;b.className=S?on:off;a.textContent='Invoice Sewa ('+nr+')';b.textContent='Invoice Servis ('+ns+')';
+  const tb=$('#invThB'),td=$('#invThD');if(tb)tb.textContent=S?'Jasa servis':'Barang';if(td)td.textContent=S?'':'Durasi'}
+function rows(q=''){invTabsUpd();const TS=invTab==='servis',adm=isAdm(),ACT=new Map(activeRentals().map(x=>[x.i,x])),q2=$('#invSearch').value.trim().toLowerCase(),srch=!!(q||q2),G=new Map();
+  invs.forEach((v,i)=>{if(isSrv(v)!==TS)return;const t=[v.no,v.t,v.pr,v.b,v.nt,v.tg,v.l?'lunas':'belum lunas'].join(' ').toLowerCase();if(!(t.includes(q)&&t.includes(q2)))return;const k=gkey(v.t);if(!G.has(k))G.set(k,{k,n:cn(v),l:[]});G.get(k).l.push({v,i})});
   const FOLD='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 shrink-0 text-[#F59E0B]" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
   const tr=({v,i})=>{const c=calc(v),sr=isSrv(v),late=ACT.has(i)&&ACT.get(i).diff>0;return `
-  <tr class="border-b last:border-0 hover:bg-slate-50 transition${late?' late':''}"><td class="py-4 pl-6 font-semibold">${esc(v.no)}</td><td><span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${sr?'bg-amber-100 text-amber-700':'bg-slate-100 text-slate-600'}">${sr?'Servis':'Sewa'}</span><br><span class="text-xs text-slate-400">${esc(v.pr||'')}</span></td><td>${esc(v.b)}${!sr&&qOf(v)>1?`<br><span class="text-xs text-slate-400">${qOf(v)} unit</span>`:''}</td><td>${v.d} hari${ACT.has(i)?rentBadge(ACT.get(i)):(v.kb&&!sr?'<br><span class="text-[11px] text-slate-400">Dikembalikan</span>':'')}</td><td class="font-semibold">${rp(c.tot)}${c.dc?`<br><span class="text-xs font-medium text-emerald-600">Diskon −${rp(c.dc)}</span>`:''}</td>
+  <tr class="border-b last:border-0 hover:bg-slate-50 transition${late?' late':''}"><td class="py-4 pl-6 font-semibold">${esc(v.no)}</td><td><span class="text-xs text-slate-400">${esc(v.pr||'')}</span></td><td>${esc(sr?String(v.b).replace(/^Servis:\s*/,''):v.b)}${!sr&&qOf(v)>1?`<br><span class="text-xs text-slate-400">${qOf(v)} unit</span>`:''}</td><td>${sr?'':v.d+' hari'}${ACT.has(i)?rentBadge(ACT.get(i)):(v.kb&&!sr?'<br><span class="text-[11px] text-slate-400">Dikembalikan</span>':'')}</td><td class="font-semibold">${rp(c.tot)}${c.dc?`<br><span class="text-xs font-medium text-emerald-600">Diskon −${rp(c.dc)}</span>`:''}</td>
   <td><${adm?`button onclick="togLunas(${i})" title="Klik untuk ganti status"`:'span'} class="px-3 py-1 rounded-full text-xs font-bold ${v.l?'bg-emerald-100 text-emerald-700':'bg-red-100 text-red-700'}">${v.l?'Lunas':'Belum Lunas'}</${adm?'button':'span'}></td>
   <td class="text-right whitespace-nowrap"><button onclick="openInv(${i})" class="btn px-3 py-2 rounded-lg bg-[#0F172A] text-white text-xs font-semibold hover:bg-slate-700">Lihat / Cetak</button> <button onclick="openStruk(${i})" class="btn px-3 py-2 rounded-lg border text-xs font-semibold">Struk</button>${adm&&ACT.has(i)?` <button onclick="retInv(${i})" class="btn px-3 py-2 rounded-lg border text-xs font-semibold" title="Tandai alat sudah dikembalikan">Kembalikan</button>`:''}${adm?` <button onclick="editDisc(${i})" class="btn px-3 py-2 rounded-lg bg-amber-50 text-amber-700 text-xs font-semibold hover:bg-amber-100">Diskon</button> <button onclick="delInv(${i})" class="btn px-3 py-2 rounded-lg bg-red-50 text-red-600 text-xs font-semibold hover:bg-red-100">Hapus</button>`:''}</td></tr>`};
   $('#rows').innerHTML=[...G.values()].map(g=>{const open=srch||GRP.has(g.k),tot=g.l.reduce((a,x)=>a+calc(x.v).tot,0),due=g.l.filter(x=>!x.v.l).length,ns=g.l.filter(x=>isSrv(x.v)).length,nr=g.l.length-ns;
-    return `<tr class="border-b bg-slate-50 hover:bg-amber-50 cursor-pointer transition" data-k="${esc(g.k)}" onclick="grpTog(this.dataset.k)" title="Klik untuk buka / tutup folder"><td colspan="7" class="py-3 px-3"><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex items-center gap-2 min-w-0">${FOLD}<b class="truncate">${esc(g.n)}</b><span class="text-xs text-slate-500">${g.l.length} invoice · ${nr} sewa · ${ns} servis</span></div><div class="flex items-center gap-2 text-xs"><b>${rp(tot)}</b>${due?`<span class="px-2 py-0.5 rounded-full bg-red-100 text-red-700 font-bold">${due} belum lunas</span>`:'<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold">Lunas</span>'}<span class="text-slate-400">${open?'▾':'▸'}</span></div></div></td></tr>`+(open?g.l.map(tr).join(''):'')}).join('')||'<tr><td class="py-6 text-slate-500" colspan="7">Belum ada invoice.</td></tr>';
+    return `<tr class="border-b bg-slate-50 hover:bg-amber-50 cursor-pointer transition" data-k="${esc(g.k)}" onclick="grpTog(this.dataset.k)" title="Klik untuk buka / tutup folder"><td colspan="7" class="py-3 px-3"><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex items-center gap-2 min-w-0">${FOLD}<b class="truncate">${esc(g.n)}</b><span class="text-xs text-slate-500">${g.l.length} invoice ${TS?'servis':'sewa'}</span></div><div class="flex items-center gap-2 text-xs"><b>${rp(tot)}</b>${due?`<span class="px-2 py-0.5 rounded-full bg-red-100 text-red-700 font-bold">${due} belum lunas</span>`:'<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold">Lunas</span>'}<span class="text-slate-400">${open?'▾':'▸'}</span></div></div></td></tr>`+(open?g.l.map(tr).join(''):'')}).join('')||'<tr><td class="py-6 text-slate-500" colspan="7">Belum ada invoice '+(TS?'servis':'sewa')+'.</td></tr>';
 }
 function openInv(i){
   const v=invs[i],c=calc(v),sub=c.sub;
@@ -1252,21 +1264,21 @@ let custBio=LS.g('aj_cust',{}),custLim=6,curCust=null;
 const ckey=n=>String(n||'').trim().toLowerCase(),isSv=v=>String(v.b).startsWith('Servis:');
 const saveCust=()=>sv('aj_cust',custBio);
 function custList(){const m=new Map();
-  invs.forEach((v,i)=>{const k=ckey(v.t);if(!k)return;if(!m.has(k))m.set(k,{k,n:String(v.t).trim(),idx:[]});m.get(k).idx.push(i)});
+  invs.forEach((v,i)=>{if(isSv(v))return;const k=ckey(v.t);if(!k)return;if(!m.has(k))m.set(k,{k,n:String(v.t).trim(),idx:[]});m.get(k).idx.push(i)});
   Object.keys(custBio).forEach(k=>{if(!m.has(k))m.set(k,{k,n:custBio[k].n||k,idx:[]})});
   return [...m.values()].map(c=>{const iv=c.idx.map(i=>invs[i]),bio=custBio[c.k]||{},items=[...new Set(iv.filter(v=>!isSv(v)).map(v=>v.b))],svc=[...new Set(iv.filter(isSv).map(v=>String(v.b).replace(/^Servis:\s*/,'')))],
     last=iv.find(v=>v.pr);
     return{...c,bio,items,svc,pr:bio.pr||(last?last.pr:''),tot:iv.reduce((a,v)=>a+calc(v).tot,0),due:iv.filter(v=>!v.l).length}})}
 function custRows(){const g=$('#custGrid');if(!g)return;const q=$('#custSearch').value.trim().toLowerCase(),all=custList(),
   list=all.filter(c=>!q||[c.n,c.pr,c.bio.tel,c.bio.al,...c.items,...c.svc].join(' ').toLowerCase().includes(q));
-  $('#custCount').textContent=all.length+' penyewa · diperbarui otomatis dari invoice'+(q?' · '+list.length+' cocok':'');
+  $('#custCount').textContent=all.length+' penyewa · diperbarui otomatis dari invoice sewa'+(q?' · '+list.length+' cocok':'');
   const shown=q?list:list.slice(0,custLim);
   g.innerHTML=shown.map(c=>{const chips=[...c.items.map(x=>['Sewa',x]),...c.svc.map(x=>['Servis',x])],vis=chips.slice(0,3);
    return `<button onclick="custOpen('${encodeURIComponent(c.k)}')" class="lift text-left p-4 rounded-xl bg-slate-50 hover:bg-amber-50 border border-transparent hover:border-amber-200 transition">
     <div class="flex items-start justify-between gap-2"><div class="min-w-0"><b class="block truncate">${esc(c.n)}</b><p class="text-slate-500 truncate">${esc(c.pr||'Proyek belum diisi')}</p></div>
     ${c.due?`<span class="shrink-0 px-2 py-0.5 rounded-full bg-red-100 text-red-700 text-[11px] font-bold">${c.due} belum lunas</span>`:(c.idx.length?'<span class="shrink-0 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-bold">Lunas</span>':'')}</div>
     <div class="mt-3 flex flex-wrap gap-1.5">${vis.map(([e,x])=>`<span class="px-2 py-1 rounded-lg bg-white border text-xs text-slate-600 max-w-full truncate"><span class="text-slate-400">${e}</span> ${esc(x)}</span>`).join('')||'<span class="text-xs text-slate-400">Belum ada alat disewa</span>'}${chips.length>3?`<span class="px-2 py-1 rounded-lg bg-[#0F172A] text-white text-xs font-semibold">+${chips.length-3} lainnya</span>`:''}</div>
-    <p class="mt-3 text-xs text-slate-500">${c.idx.length} invoice · <b class="text-slate-700">${rp(c.tot)}</b></p></button>`}).join('')||`<p class="text-slate-500 col-span-full py-6 text-center">${q?'Penyewa tidak ditemukan.':'Belum ada penyewa. Data muncul otomatis saat invoice dibuat.'}</p>`;
+    <p class="mt-3 text-xs text-slate-500">${c.idx.length} invoice · <b class="text-slate-700">${rp(c.tot)}</b></p></button>`}).join('')||`<p class="text-slate-500 col-span-full py-6 text-center">${q?'Penyewa tidak ditemukan.':'Belum ada penyewa. Data muncul otomatis saat sewa dibuat.'}</p>`;
   $('#custMore').classList.toggle('hidden',!!q||list.length<=custLim);$('#custMore').textContent='Tampilkan lebih banyak ('+Math.max(0,list.length-custLim)+')';
   if(curCust&&!$('#cmodal').classList.contains('hidden'))custDetail(curCust)}
 $('#custSearch').addEventListener('input',custRows);
