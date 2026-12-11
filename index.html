@@ -523,6 +523,21 @@ html.dark #dash #search,html.dark #dash main input[type=search]{background-image
  #custMore{width:100%;min-height:44px;background:var(--g-in);border-radius:14px!important}
 }
 </style>
+<style id="fix-v14">
+/* modal tidak lagi memotong isi: kotak ikut tinggi konten, yang scroll adalah lapisan modal */
+#modal>*,#cmodal>*{max-height:none!important}
+#cmodal,#modal{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#cbox{overflow:visible;margin-bottom:max(16px,env(safe-area-inset-bottom))}
+/* tanpa blur penuh layar: jauh lebih ringan di HP maupun PC */
+#modal,#cmodal,#fmodal,#smodal{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(10,18,36,.78)!important}
+#fmodal{transition-duration:.1s!important}
+@media(max-width:767px){
+ #cmodal,#modal{padding:8px!important}
+ #cbox{padding:16px!important;width:100%!important;max-width:100%!important;margin-top:0!important}
+ #cbox table{font-size:12px}
+ #cbox th,#cbox td{padding-right:6px}
+}
+</style>
 </head>
 <body>
 
@@ -790,7 +805,7 @@ async function apiPost(payload){
 /* SINKRON GOOGLE SHEETS: database utama = tab tersembunyi _Data */
 let cred=null,dbVer='0',dbReady=false,dirty=false,pushT=null,syncMsg='';
 const snap=()=>({items,invs,servis,exps,cust:custBio,users});
-function schedulePush(){if(!dbReady)return;dirty=true;clearTimeout(pushT);pushT=setTimeout(doPush,250)}
+function schedulePush(){if(!dbReady)return;dirty=true;clearTimeout(pushT);pushT=setTimeout(doPush,400)}
 async function doPush(){
   if(!dbReady||!cred)return;clearTimeout(pushT);dirty=false;
   try{const r=await apiPost({action:'push',ver:dbVer,snap:snap()});
@@ -861,7 +876,10 @@ let me=null,users=LS.g('aj_users',[]),servis=LS.g('aj_servis',[
  {a:'Motor 3 Phase 5.5 kW',k:'Rewinding kumparan',t:'03 Des 2026',b:1200000,s:'Antrian'},
  {a:'Mesin Las Inverter',k:'Ganti kabel elektroda',t:'28 Nov 2026',b:150000,s:'Selesai'}]);
 {const li=LS.g('aj_items',null);if(li)items=li;const lv=LS.g('aj_invs',null);if(lv)invs=lv}
-const sv=(k,v)=>{if(!LS.s(k,v))toast('Penyimpanan browser penuh, foto/data terakhir mungkin tidak tersimpan');schedulePush()};
+const LSQ=new Map();let lsT=0;
+function lsFlush(){clearTimeout(lsT);lsT=0;let ok=true;LSQ.forEach((v,k)=>{if(!LS.s(k,v))ok=false});LSQ.clear();if(!ok)toast('Penyimpanan browser penuh, foto/data terakhir mungkin tidak tersimpan',1)}
+const sv=(k,v)=>{LSQ.set(k,v);if(!lsT)lsT=setTimeout(lsFlush,60);schedulePush()};
+addEventListener('pagehide',lsFlush);document.addEventListener('visibilitychange',()=>{if(document.hidden)lsFlush()});
 const saveItems=()=>{sv('aj_items',items);updDash()},saveServis=()=>{sv('aj_servis',servis);updDash()},saveUsers=()=>sv('aj_users',users),saveInvs=()=>{sv('aj_invs',invs);updDash()};
 const sync=()=>schedulePush();
 /* PENGELUARAN */
@@ -896,7 +914,7 @@ const COL=['#F59E0B','#38BDF8','#F87171','#34D399','#A78BFA'];
 const today=()=>new Date().toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'});
 
 function fieldHtml(x,inp){
-  if(x.photo){const mx=x.max||640,av=mx<=320;return `<label class="text-sm font-semibold">${x.l||'Foto (opsional)'}</label><div class="mt-1 mb-4"><div id="phPrev" class="hidden relative mb-2 ${av?'w-28 mx-auto':''}"><img id="phImg" alt="" class="${av?'w-28 h-28 rounded-full object-cover border':'w-full h-40 object-cover rounded-xl border'}"><button type="button" onclick="setPhoto('')" class="absolute ${av?'-top-1 -right-1':'top-2 right-2'} w-8 h-8 rounded-full bg-black/60 text-white" aria-label="Hapus foto">✕</button></div><div class="grid grid-cols-2 gap-2"><button type="button" onclick="phPick('phCam')" class="btn py-2.5 rounded-xl border font-semibold text-sm">Ambil foto</button><button type="button" onclick="phPick('phFile')" class="btn py-2.5 rounded-xl border font-semibold text-sm">Pilih foto</button></div><input id="phCam" type="file" accept="image/*" capture="${x.cam||'environment'}" data-max="${mx}" class="hidden" onchange="pickPhoto(this)"><input id="phFile" type="file" accept="image/*" data-max="${mx}" class="hidden" onchange="pickPhoto(this)"><input type="hidden" name="img" id="phVal"></div>`}
+  if(x.photo&&!(x.max&&x.max<=320))return phMulti(x);if(x.photo){const mx=x.max||640,av=mx<=320;return `<label class="text-sm font-semibold">${x.l||'Foto (opsional)'}</label><div class="mt-1 mb-4"><div id="phPrev" class="hidden relative mb-2 ${av?'w-28 mx-auto':''}"><img id="phImg" alt="" class="${av?'w-28 h-28 rounded-full object-cover border':'w-full h-40 object-cover rounded-xl border'}"><button type="button" onclick="setPhoto('')" class="absolute ${av?'-top-1 -right-1':'top-2 right-2'} w-8 h-8 rounded-full bg-black/60 text-white" aria-label="Hapus foto">✕</button></div><div class="grid grid-cols-2 gap-2"><button type="button" onclick="phPick('phCam')" class="btn py-2.5 rounded-xl border font-semibold text-sm">Ambil foto</button><button type="button" onclick="phPick('phFile')" class="btn py-2.5 rounded-xl border font-semibold text-sm">Pilih foto</button></div><input id="phCam" type="file" accept="image/*" capture="${x.cam||'environment'}" data-max="${mx}" class="hidden" onchange="pickPhoto(this)"><input id="phFile" type="file" accept="image/*" data-max="${mx}" class="hidden" onchange="pickPhoto(this)"><input type="hidden" name="img" id="phVal"></div>`}
   const lb=`<label class="text-sm font-semibold">${x.l}</label>`,v=x.v==null?'':x.v;
   if(x.srch)return lb+`<div class="relative mt-1 mb-4"><input name="${x.k}" value="${esc(v)}" autocomplete="off" placeholder="Ketik untuk mencari barang / jasa…" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#F59E0B]" onfocus="this.select();cbShow(this,1)" oninput="cbShow(this)" onkeydown="cbKey(event,this)"><div class="cblist hidden absolute z-50 left-0 right-0 mt-1 max-h-56 overflow-y-auto bg-white border border-slate-200 rounded-xl shadow-xl text-sm"></div></div>`;
   if(x.ta)return lb+`<textarea name="${x.k}" rows="2" maxlength="200" ${x.opt?'':'required'} class="${inp}">${esc(v)}</textarea>`;
@@ -926,22 +944,51 @@ function pickPhoto(inp){const f=inp.files&&inp.files[0];if(!f)return;
     const x=c.getContext('2d');x.imageSmoothingQuality='medium';x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);setPhoto(c.toDataURL('image/jpeg',.66))};
   im.onerror=()=>{URL.revokeObjectURL(url);toast('Foto tidak bisa dibaca')};
   im.src=url;inp.value=''}
-function viewPhoto(i){formModal('Foto servis – '+esc(servis[i].a),[],()=>{},'Tutup','<img src="'+servis[i].img+'" alt="" class="w-full rounded-xl">')}
+/* FOTO: sampai 3 per data, diperkecil di browser agar cepat tersimpan */
+const MAXPH=3,imgsOf=v=>v&&v.imgs&&v.imgs.length?v.imgs:(v&&v.img?[v.img]:[]);
+let PHS=[],phBusy=0,phWait=Promise.resolve();
+const phArr=d=>{try{return JSON.parse(d.imgs||'[]').filter(Boolean).slice(0,MAXPH)}catch(e){return[]}};
+const BU=new Map();
+function bsrc(u){if(!u||u[0]!=='d')return u;let b=BU.get(u);if(!b){try{const bin=atob(u.slice(u.indexOf(',')+1)),a=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)a[k]=bin.charCodeAt(k);b=URL.createObjectURL(new Blob([a],{type:'image/jpeg'}));BU.set(u,b)}catch(e){b=u}}return b}
+function phMulti(x){const mx=x.max||560;return `<label class="text-sm font-semibold">${x.l||'Foto (maks. 3, opsional)'}</label><div class="mt-1 mb-4"><div id="phGrid" class="grid grid-cols-3 gap-2 mb-2"></div><div class="grid grid-cols-2 gap-2"><button type="button" onclick="phPick('phCam')" class="btn py-2.5 rounded-xl border font-semibold text-sm">Ambil foto</button><button type="button" onclick="phPick('phFile')" class="btn py-2.5 rounded-xl border font-semibold text-sm">Pilih foto</button></div><input id="phCam" type="file" accept="image/*" capture="environment" data-max="${mx}" class="hidden" onchange="pickPhotos(this)"><input id="phFile" type="file" accept="image/*" multiple data-max="${mx}" class="hidden" onchange="pickPhotos(this)"><input type="hidden" name="imgs" id="phVals"><p id="phHint" class="text-xs text-slate-400 mt-1"></p></div>`}
+function phRender(){const g=document.getElementById('phGrid');if(!g)return;
+  g.innerHTML=PHS.map((u,i)=>`<div class="relative aspect-square"><img src="${bsrc(u)}" alt="" class="w-full h-full object-cover rounded-xl border"><button type="button" onclick="phDel(${i})" class="absolute top-1 right-1 w-7 h-7 rounded-full bg-black/60 text-white text-sm leading-none" aria-label="Hapus foto">✕</button></div>`).join('')+(phBusy?'<div class="aspect-square rounded-xl border border-dashed grid place-items-center text-xs text-slate-400">Memproses…</div>':'');
+  document.getElementById('phVals').value=JSON.stringify(PHS);document.getElementById('phHint').textContent=(PHS.length+phBusy)+' / '+MAXPH+' foto'}
+function setPhotos(a){PHS=(a||[]).slice(0,MAXPH);phRender()}
+function phDel(i){PHS.splice(i,1);phRender()}
+function shrink(f,mx){return new Promise((res,rej)=>{if(!f.type.startsWith('image/'))return rej();
+  const url=URL.createObjectURL(f),im=new Image();im.decoding='async';
+  im.onload=()=>{try{const w=im.naturalWidth,h=im.naturalHeight,k=Math.min(1,mx/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));
+    const x=c.getContext('2d',{alpha:false});x.imageSmoothingQuality='medium';x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);res(c.toDataURL('image/jpeg',.6))}catch(e){URL.revokeObjectURL(url);rej(e)}};
+  im.onerror=()=>{URL.revokeObjectURL(url);rej()};im.src=url})}
+function pickPhotos(inp){const mx=+inp.dataset.max||560,fs=[...(inp.files||[])];inp.value='';if(!fs.length)return;
+  const room=MAXPH-PHS.length-phBusy;if(room<=0)return toast('Maksimal '+MAXPH+' foto');if(fs.length>room)toast('Hanya '+room+' foto lagi yang muat (maks. '+MAXPH+')');
+  const ps=fs.slice(0,room).map(f=>{phBusy++;return shrink(f,mx).then(u=>{PHS.push(u)}).catch(()=>toast('Foto tidak bisa dibaca',1)).finally(()=>{phBusy--;phRender()})});
+  phRender();phWait=Promise.all([phWait,...ps])}
+function phCar(l,fn){return `<div class="absolute inset-0 flex overflow-x-auto" style="scroll-snap-type:x mandatory;scrollbar-width:none">${l.map((u,j)=>`<img src="${bsrc(u)}" alt="" loading="lazy" decoding="async" onclick="${fn(j)}" class="shrink-0 w-full h-full object-cover cursor-pointer" style="scroll-snap-align:center">`).join('')}</div>${l.length>1?`<span class="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1 pointer-events-none">${l.map(()=>'<i class="w-1.5 h-1.5 rounded-full bg-white/80"></i>').join('')}</span>`:''}`}
+function viewImgs(kind,i,j){const o=kind==='item'?items[i]:servis[i];if(!o)return;const l0=imgsOf(o),l=[l0[j],...l0.filter((_,k)=>k!==j)].filter(Boolean);
+  formModal((kind==='item'?'Foto – '+esc(o.n):'Foto servis – '+esc(o.a)),[],()=>{},'Tutup',l.map(u=>'<img src="'+bsrc(u)+'" alt="" class="w-full rounded-xl mb-2">').join(''))}
 function formModal(title,fields,ok,btn='Simpan',msg=''){
   const f=$('#fform'),inp='mt-1 mb-4 w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#F59E0B]';
   f.innerHTML=`<h3 class="text-xl font-extrabold mb-3">${title}</h3>${msg?`<p class="text-sm text-slate-600 mb-4">${msg}</p>`:''}`+fields.map(x=>fieldHtml(x,inp)).join('')+`<p id="ferr" class="text-red-600 text-sm mb-3 hidden"></p><div class="flex justify-end gap-2 mt-2"><button type="button" onclick="closeF()" class="btn px-4 py-2.5 rounded-xl border font-semibold">Batal</button><button class="btn px-4 py-2.5 rounded-xl bg-[#F59E0B] font-bold text-[#0F172A]">${btn}</button></div>`;
-  f.onsubmit=async e=>{e.preventDefault();const r=await ok(Object.fromEntries(new FormData(f)));if(r){const p=$('#ferr');p.textContent=r;p.classList.remove('hidden')}else closeF()};
-  const ph=fields.find(x=>x.photo&&x.v);if(ph)setPhoto(ph.v);
+  f.onsubmit=async e=>{e.preventDefault();await phWait;const r=await ok(Object.fromEntries(new FormData(f)));if(r){const p=$('#ferr');p.textContent=r;p.classList.remove('hidden')}else closeF()};
+  PHS=[];phBusy=0;phWait=Promise.resolve();const pm=fields.find(x=>x.photo&&!(x.max&&x.max<=320));if(pm)setPhotos(pm.vs||[]);const ph=fields.find(x=>x.photo&&x.max&&x.max<=320&&x.v);if(ph)setPhoto(ph.v);
   fade($('#fmodal'),true);
 }
-function closeF(){fade($('#fmodal'),false)}
+function closeF(){const m=$('#fmodal');m.style.opacity=0;m.classList.add('hidden');m.classList.remove('flex')}
 $('#fmodal').addEventListener('click',e=>{if(e.target.id=='fmodal')closeF()});
 
 /* ALAT */
 function addItem(){if(!isAdm())return toast('Hanya admin yang dapat menambah alat ke katalog',1);formModal('Tambah Alat Sewa',[{k:'n',l:'Nama alat'},{k:'p',l:'Harga sewa per hari (Rp)',t:'number'},{k:'q',l:'Jumlah stok (unit)',t:'number',v:1},{photo:1},{k:'i',l:'Ikon',o:['🧰','⚡','🔥','🔨','🏗️','🔧','🔌']}],d=>{
   if(!d.n.trim())return 'Nama alat wajib diisi.';
   const q=Math.floor(+d.q);if(!(q>=0))return 'Jumlah stok tidak valid.';
-  items.push({n:d.n.trim(),p:+d.p,q,s:q>0?'Tersedia':'Disewa',c:COL[items.length%COL.length],i:d.i,img:d.img||''});saveItems();cards('all',$('#search').value.toLowerCase());toast('Alat ditambahkan');sync('tambahAlat',{nama:d.n.trim(),harga:+d.p,stok:q,status:q>0?'Tersedia':'Disewa'})})}
+  items.push({n:d.n.trim(),p:+d.p,q,s:q>0?'Tersedia':'Disewa',c:COL[items.length%COL.length],i:d.i,img:phArr(d)[0]||'',imgs:phArr(d)});saveItems();cards('all',$('#search').value.toLowerCase());toast('Alat ditambahkan');sync('tambahAlat',{nama:d.n.trim(),harga:+d.p,stok:q,status:q>0?'Tersedia':'Disewa'})})}
+function editItem(i){if(!isAdm())return toast('Hanya admin yang dapat mengubah data');const x=items[i],old=x.n;
+  formModal('Edit Alat – '+esc(x.n),[{k:'n',l:'Nama alat',v:x.n},{k:'p',l:'Harga sewa per hari (Rp)',t:'number',v:x.p},{photo:1,vs:imgsOf(x)}],d=>{
+    if(!d.n.trim())return 'Nama alat wajib diisi.';
+    const im=phArr(d);x.n=d.n.trim();x.p=+d.p;x.imgs=im;x.img=im[0]||'';
+    if(x.n!==old){invs.forEach(v=>{if(v.b===old&&!isSrv(v))v.b=x.n});saveInvs();refInv()}
+    saveItems();cards('all',$('#search').value.toLowerCase());toast('Alat diperbarui');sync('ubahAlat',{nama:x.n,harga:x.p})})}
 function delItem(i){if(!isAdm())return toast('Hanya admin yang dapat menghapus');formModal('Hapus alat?',[],()=>{const n=items[i].n;items.splice(i,1);saveItems();cards('all','');toast('Alat dihapus');sync('hapusAlat',{nama:n})},'Hapus','Alat <b>'+esc(items[i].n)+'</b> akan dihapus dari katalog.')}
 function editStok(i){if(!isAdm())return toast('Hanya admin yang dapat mengubah data');const x=items[i],st=stockOf(x);
   formModal('Atur Stok – '+esc(x.n),[{k:'q',l:'Jumlah stok total (unit)',t:'number',v:st.q}],d=>{
@@ -957,38 +1004,51 @@ function cards(f,q){syncStock();
   const adm=isAdm();f=curF;q=q==null?$('#search').value.toLowerCase():q;const q2=$('#katSearch').value.trim().toLowerCase();
   $('#cards').innerHTML=items.map((x,i)=>[x,i]).filter(([x])=>{const t=(x.n+' '+x.s).toLowerCase();return (f=='all'||x.s==f)&&t.includes(q)&&t.includes(q2)}).map(([x,i])=>`
   <div class="lift bg-white rounded-2xl overflow-hidden border border-slate-100 flex flex-col">
-    <div class="h-40 grid place-items-center text-6xl relative grid-bg" style="background-color:#0F172A">${x.img?`<img src="${x.img}" alt="" class="absolute inset-0 w-full h-full object-cover">`:`<span style="filter:drop-shadow(0 0 20px ${x.c})">${x.i}</span>`}
+    <div class="h-40 grid place-items-center text-6xl relative grid-bg" style="background-color:#0F172A">${imgsOf(x).length?phCar(imgsOf(x),j=>`viewImgs('item',${i},${j})`):`<span style="filter:drop-shadow(0 0 20px ${x.c})">${x.i}</span>`}
       <span class="absolute top-3 right-3 text-xs font-bold px-3 py-1 rounded-full ${x.s=='Tersedia'?'bg-emerald-500 text-white':'bg-amber-400 text-[#0F172A]'}">${x.s=='Tersedia'?'Ready '+stockOf(x).av+' / '+stockOf(x).q:'Habis · 0 / '+stockOf(x).q}</span>
       ${adm?`<button onclick="delItem(${i})" title="Hapus alat" class="absolute top-3 left-3 w-8 h-8 rounded-full bg-red-500/90 hover:bg-red-500 text-white text-sm grid place-items-center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg></button>`:''}</div>
     <div class="p-5 flex-1 flex flex-col"><h3 class="font-bold leading-snug">${esc(x.n)}</h3>
       <p class="mt-2 text-xl font-extrabold">${rp(x.p)} <span class="text-sm font-medium text-slate-400">/ hari</span></p><p class="text-xs text-slate-500 mt-1">Stok ${stockOf(x).q} unit · disewa ${stockOf(x).out} · ready ${stockOf(x).av}</p>
       <button ${x.s!='Tersedia'?'disabled':''} onclick="sewa(${i})" class="btn mt-4 py-2.5 rounded-xl font-bold ${x.s=='Tersedia'?'bg-[#F59E0B] hover:bg-amber-400 text-[#0F172A]':'bg-slate-200 text-slate-400 cursor-not-allowed'}">${x.s=='Tersedia'?'Sewa Sekarang':'Stok Habis'}</button>
-      ${adm?`<button onclick="editStok(${i})" class="mt-2 text-xs font-semibold text-slate-500 hover:text-[#0F172A]">Atur stok</button>`:''}</div></div>`).join('')||'<p class="text-slate-500">Tidak ada alat ditemukan.</p>';
+      ${adm?`<div class="mt-2 flex justify-center gap-4"><button onclick="editStok(${i})" class="text-xs font-semibold text-slate-500 hover:text-[#0F172A]">Atur stok</button><button onclick="editItem(${i})" class="text-xs font-semibold text-slate-500 hover:text-[#0F172A]">Edit alat &amp; foto</button></div>`:''}</div></div>`).join('')||'<p class="text-slate-500">Tidak ada alat ditemukan.</p>';
 }
-async function sewa(i){const nama=items[i].n;addInv('Sewa: '+nama,true);
-  try{await apiPost({action:'sewa',alat:nama,tanggal:new Date().toISOString(),oleh:me?me.email:''});toast(nama+' tercatat di spreadsheet')}
-  catch(e){toast('API tidak terjangkau, '+nama+' belum tersimpan')}}
+function mkInv(o){const v={no:nextNo(),t:o.t||'',pr:o.pr||'',b:o.b,n:o.qty||1,d:o.dur||1,h:o.h,l:!!o.lunas,tg:today(),ts:Date.now(),by:me?me.nama:'',dt:'%',dv:0,nt:'',auto:1};invs.unshift(v);return v}
+function sewa(i){const x=items[i],adm=isAdm(),nama=x.n,st=stockOf(x);
+  if(st.av<1)return toast('Stok '+nama+' habis');
+  formModal('Sewa – '+esc(nama),[{k:'t',l:'Nama penyewa (opsional)',opt:1},{k:'pr',l:'Proyek (opsional)',opt:1},{k:'n',l:'Jumlah unit',t:'number',v:1},{k:'d',l:'Durasi (hari)',t:'number',v:1},...(adm?[{k:'st',l:'Status pembayaran',o:['Belum Lunas','Lunas']}]:[])],d=>{
+    const qty=Math.max(1,Math.floor(+d.n)||1),dur=Math.floor(+d.d),lunas=adm&&d.st==='Lunas';
+    if(!(dur>=1))return 'Durasi minimal 1 hari.';
+    if(!lunas&&qty>stockOf(x).av)return 'Stok ready '+nama+' hanya '+stockOf(x).av+' unit.';
+    const v=mkInv({b:nama,h:x.p,qty,dur,t:(d.t||'').trim(),pr:(d.pr||'').trim(),lunas});
+    GRP.add(gkey(v.t));syncStock(1);saveInvs();saveItems();refInv();cards('all',$('#search').value.toLowerCase());
+    toast('Sewa dicatat · invoice '+v.no+' dibuat otomatis');
+    sync('tambahInvoice',{no:v.no,penyewa:v.t,proyek:v.pr,barang:v.b,jumlah:v.n,durasi:v.d,harga:v.h,tanggal:v.tg,lunas:v.l});
+    apiPost({action:'sewa',alat:nama,tanggal:new Date().toISOString(),oleh:me?me.email:''}).catch(()=>{})},
+    'Simpan sewa','Invoice dibuat otomatis · '+rp(x.p)+' / hari · ready '+st.av+' unit.')}
 
 /* SERVIS */
 const SST=['Antrian','Dikerjakan','Selesai'],SCL={Antrian:'bg-slate-200 text-slate-700',Dikerjakan:'bg-amber-100 text-amber-700',Selesai:'bg-emerald-100 text-emerald-700'};
 let curServ=null;
 const skey=v=>'Servis: '+v.a+' – '+v.k,servInv=v=>invs.filter(x=>x.b===skey(v));
-function addServis(){const adm=isAdm();formModal('Tambah Servis Alat',[{k:'a',l:'Nama alat / jenis mesin'},{k:'k',l:'Pekerjaan / perbaikan'},{k:'b',l:'Estimasi biaya (Rp)',t:'number'},...(adm?[{k:'s',l:'Status',o:SST}]:[]),{photo:1}],d=>{
+function addServis(){const adm=isAdm();formModal('Tambah Servis Alat',[{k:'a',l:'Nama alat / jenis mesin'},{k:'k',l:'Pekerjaan / perbaikan'},{k:'t',l:'Nama pelanggan (opsional)',opt:1},{k:'b',l:'Biaya servis (Rp)',t:'number'},...(adm?[{k:'s',l:'Status pengerjaan',o:SST},{k:'st',l:'Status pembayaran',o:['Belum Lunas','Lunas']}]:[]),{photo:1}],d=>{
   if(!d.a.trim()||!d.k.trim())return 'Nama alat dan pekerjaan wajib diisi.';
-  const st=adm?d.s:'Antrian';
-  servis.unshift({a:d.a.trim(),k:d.k.trim(),t:today(),b:+d.b,s:st,done:st==='Selesai'?Date.now():0,img:d.img||'',by:me?me.nama:''});saveServis();servisRows();toast('Servis ditambahkan');sync('tambahServis',{alat:d.a.trim(),pekerjaan:d.k.trim(),biaya:+d.b,status:st})},'Simpan',adm?'':'Status pengerjaan diatur oleh admin.')}
+  const st=adm?d.s:'Antrian',im=phArr(d),v={a:d.a.trim(),k:d.k.trim(),t:today(),b:+d.b||0,s:st,done:st==='Selesai'?Date.now():0,img:im[0]||'',imgs:im,by:me?me.nama:''};
+  servis.unshift(v);
+  const iv=mkInv({b:skey(v),h:v.b,qty:1,dur:1,t:(d.t||'').trim(),lunas:adm&&d.st==='Lunas'});GRP.add(gkey(iv.t));
+  saveServis();saveInvs();servisRows();refInv();toast('Servis dicatat · invoice '+iv.no+' dibuat otomatis');
+  sync('tambahServis',{alat:v.a,pekerjaan:v.k,biaya:v.b,status:st,invoice:iv.no})},'Simpan',adm?'Invoice dibuat otomatis saat disimpan.':'Invoice dibuat otomatis. Status pengerjaan & pembayaran diatur oleh admin.')}
 function editServis(i){if(!isAdm())return toast('Hanya admin yang dapat mengubah data');const v=servis[i],old=skey(v);
-  formModal('Edit Servis Alat',[{k:'a',l:'Nama alat',v:v.a},{k:'k',l:'Pekerjaan / keluhan',v:v.k},{k:'b',l:'Estimasi biaya (Rp)',t:'number',v:v.b},{k:'s',l:'Status',o:SST,v:v.s},{photo:1,v:v.img||''}],d=>{
+  formModal('Edit Servis Alat',[{k:'a',l:'Nama alat',v:v.a},{k:'k',l:'Pekerjaan / keluhan',v:v.k},{k:'b',l:'Estimasi biaya (Rp)',t:'number',v:v.b},{k:'s',l:'Status',o:SST,v:v.s},{photo:1,vs:imgsOf(v)}],d=>{
     if(!d.a.trim()||!d.k.trim())return 'Nama alat dan pekerjaan wajib diisi.';
-    const was=v.s;v.a=d.a.trim();v.k=d.k.trim();v.b=+d.b;v.s=d.s;v.img=d.img||'';if(d.s!==was)v.done=d.s==='Selesai'?Date.now():0;
-    const nw=skey(v);if(nw!==old){invs.forEach(x=>{if(x.b===old)x.b=nw});saveInvs();refInv()}
+    const was=v.s;v.a=d.a.trim();v.k=d.k.trim();v.b=+d.b;v.s=d.s;{const im=phArr(d);v.imgs=im;v.img=im[0]||''}if(d.s!==was)v.done=d.s==='Selesai'?Date.now():0;
+    const nw=skey(v);let chg=nw!==old;if(chg)invs.forEach(x=>{if(x.b===old)x.b=nw});invs.forEach(x=>{if(x.auto&&x.b===nw&&!x.l&&x.h!==v.b){x.h=v.b;chg=true}});if(chg){saveInvs();refInv()}
     saveServis();servisRows();toast('Servis diperbarui');sync('ubahServis',{alat:v.a,status:v.s,pekerjaan:v.k,biaya:v.b})})}
-function delServis(i){if(!isAdm())return toast('Hanya admin yang dapat menghapus');formModal('Hapus data servis?',[],()=>{curServ=null;custClose();servis.splice(i,1);saveServis();servisRows();toast('Servis dihapus')},'Hapus','Data servis <b>'+esc(servis[i].a)+'</b> akan dihapus.')}
+function delServis(i){if(!isAdm())return toast('Hanya admin yang dapat menghapus');formModal('Hapus data servis?',[],()=>{const key=skey(servis[i]);curServ=null;custClose();servis.splice(i,1);let rm=0;for(let n=invs.length-1;n>=0;n--){const x=invs[n];if(x.auto&&x.b===key&&!x.l){invs.splice(n,1);rm++}}saveServis();servisRows();if(rm){saveInvs();refInv()}toast('Servis dihapus'+(rm?' · invoice belum lunas ikut dihapus':''))},'Hapus','Data servis <b>'+esc(servis[i].a)+'</b> akan dihapus beserta invoice otomatis yang belum lunas.')}
 function setServis(i,s){if(!isAdm())return toast('Hanya admin yang dapat mengubah data');const v=servis[i];if(v.s===s)return;v.s=s;v.done=s==='Selesai'?Date.now():0;saveServis();servisRows();toast('Status servis: '+s);sync('ubahServis',{alat:v.a,status:s})}
 function servisRows(){const g=$('#srows');if(!g)return;const q=$('#servSearch').value.trim().toLowerCase(),
   list=servis.map((v,i)=>({v,i})).filter(({v})=>!q||[v.a,v.k,v.s,v.t,...servInv(v).map(x=>x.t)].join(' ').toLowerCase().includes(q));
   $('#servCount').textContent=servis.length+' servis · perbaikan, perawatan, dan rewinding motor'+(q?' · '+list.length+' cocok':'');
-  g.innerHTML=list.map(({v,i})=>{const iv=servInv(v),cu=[...new Set(iv.map(x=>x.t).filter(Boolean))],chips=[['Masuk',v.t],...(v.img?[['Foto','ada']]:[]),...cu.map(x=>['Penyewa',x])],vis=chips.slice(0,3);
+  g.innerHTML=list.map(({v,i})=>{const iv=servInv(v),cu=[...new Set(iv.map(x=>x.t).filter(Boolean))],chips=[['Masuk',v.t],...(imgsOf(v).length?[['Foto',imgsOf(v).length+' foto']]:[]),...cu.map(x=>['Penyewa',x])],vis=chips.slice(0,3);
    return `<button onclick="servOpen(${i})" class="lift text-left p-4 rounded-xl bg-slate-50 hover:bg-amber-50 border border-transparent hover:border-amber-200 transition">
     <div class="flex items-start justify-between gap-2"><div class="min-w-0"><b class="block truncate">${esc(v.a)}</b><p class="text-slate-500 truncate">${esc(v.k)}</p></div>
     <span class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-bold ${SCL[v.s]}">${v.s}</span></div>
@@ -998,10 +1058,10 @@ function servisRows(){const g=$('#srows');if(!g)return;const q=$('#servSearch').
 function servOpen(i){curServ=i;servDetail(i);const m=$('#cmodal');m.classList.remove('hidden');m.classList.add('flex');requestAnimationFrame(()=>{m.style.opacity=1})}
 function servClose(){custClose()}
 function servDetail(i){const v=servis[i];if(!v){servClose();return}
-  const iv=servInv(v),adm=isAdm(),fld=(l,x)=>`<div><p class="text-xs text-slate-400">${l}</p><p class="font-semibold break-words">${x?esc(x):'<span class="text-slate-300 font-normal">–</span>'}</p></div>`;
+  const iv=servInv(v),adm=isAdm(),ims=imgsOf(v),fld=(l,x)=>`<div><p class="text-xs text-slate-400">${l}</p><p class="font-semibold break-words">${x?esc(x):'<span class="text-slate-300 font-normal">–</span>'}</p></div>`;
   $('#cbox').innerHTML=`<div class="flex items-start justify-between gap-3"><div class="flex items-center gap-3 min-w-0"><div class="w-12 h-12 shrink-0 rounded-full bg-[#0F172A] text-xl grid place-items-center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 text-[#F59E0B]" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div><div class="min-w-0"><h3 class="text-xl font-extrabold truncate">${esc(v.a)}</h3><p class="text-sm text-slate-500">Detail servis alat</p></div></div>
    <div class="flex gap-2 shrink-0">${adm?`<button onclick="editServis(${i})" class="btn px-3 py-2 rounded-lg bg-amber-50 text-amber-700 text-xs font-semibold hover:bg-amber-100">Edit Servis</button>`:''}<button onclick="servClose()" class="btn px-3 py-2 rounded-lg border text-xs font-semibold" aria-label="Tutup">✕</button></div></div>
-   ${v.img?`<img src="${v.img}" onclick="viewPhoto(${i})" alt="" class="mt-5 w-full max-h-72 object-cover rounded-xl border cursor-pointer" title="Klik untuk perbesar">`:''}
+   ${ims.length?`<div class="mt-5 grid gap-2 ${ims.length>1?'grid-cols-3':'grid-cols-1'}">${ims.map((u,j)=>`<img src="${bsrc(u)}" onclick="viewImgs('serv',${i},${j})" alt="" loading="lazy" class="w-full ${ims.length>1?'aspect-square':'max-h-72'} object-cover rounded-xl border cursor-pointer">`).join('')}</div>`:''}
    <div class="mt-5 grid sm:grid-cols-2 gap-4 p-4 rounded-xl bg-slate-50 text-sm">${fld('Pekerjaan / keluhan',v.k)}${fld('Tanggal masuk',v.t)}${fld('Biaya',rp(+v.b||0))}${fld('Selesai pada',v.done?new Date(v.done).toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'}):'')}</div>
    <h4 class="mt-6 mb-2 font-extrabold">Status pengerjaan</h4>
    <div class="grid grid-cols-3 gap-2 text-xs font-bold">${SST.map(s=>`<button ${adm?`onclick="setServis(${i},'${s}')"`:'disabled'} class="btn py-2.5 rounded-xl border ${v.s===s?SCL[s]+' border-transparent':'bg-white text-slate-400'}">${s}</button>`).join('')}</div>
@@ -1137,7 +1197,7 @@ function dashVals(n=new Date()){const cur=t=>!!t&&t.getMonth()==n.getMonth()&&t.
   return{avail:items.reduce((a,x)=>a+stockOf(x).av,0),rent:items.reduce((a,x)=>a+stockOf(x).out,0),due:invs.filter(v=>!v.l).length,late:activeRentals().filter(x=>x.diff>0).length,revSewa:rs,revServis:ss,rev:rs+ss,exp:expSum(n),net:rs+ss-expSum(n)}}
 function updDash(){renderOverdue();const V=dashVals();netUpd(V);$$('.count').forEach(el=>{const to=V[el.dataset.k]||0,from=+String(el.textContent).replace(/\D/g,'')||0,t0=performance.now();el._t=t0;
   if(from===to){el.textContent=to.toLocaleString('id-ID');return}
-  (function f(t){if(el._t!==t0)return;const p=Math.min((t-t0)/700,1),v=Math.round(from+(to-from)*(1-Math.pow(1-p,3)));el.textContent=v.toLocaleString('id-ID');if(p<1)requestAnimationFrame(f)})(t0)})}
+  (function f(t){if(el._t!==t0)return;const p=Math.min((t-t0)/300,1),v=Math.round(from+(to-from)*(1-Math.pow(1-p,3)));el.textContent=v.toLocaleString('id-ID');if(p<1)requestAnimationFrame(f)})(t0)})}
 const counters=updDash;
 function togLunas(i){if(!isAdm())return toast('Hanya admin yang dapat mengubah status');const v=invs[i];v.l=!v.l;syncStock(1);saveInvs();refInv();cards('all',$('#search').value.toLowerCase());
   if(!$('#modal').classList.contains('hidden'))openInv(i);toast(v.no+': '+(v.l?'Lunas':'Belum Lunas'));sync('ubahStatusInvoice',{no:v.no,lunas:v.l})}
@@ -1211,7 +1271,7 @@ function custRows(){const g=$('#custGrid');if(!g)return;const q=$('#custSearch')
   if(curCust&&!$('#cmodal').classList.contains('hidden'))custDetail(curCust)}
 $('#custSearch').addEventListener('input',custRows);
 function custOpen(k){curCust=decodeURIComponent(k);custDetail(curCust);const m=$('#cmodal');m.classList.remove('hidden');m.classList.add('flex');requestAnimationFrame(()=>{m.style.opacity=1})}
-function custClose(){const m=$('#cmodal');m.style.opacity=0;curCust=null;curServ=null;setTimeout(()=>{m.classList.add('hidden');m.classList.remove('flex')},300)}
+function custClose(){const m=$('#cmodal');m.style.opacity=0;curCust=null;curServ=null;m.classList.add('hidden');m.classList.remove('flex')}
 $('#cmodal').addEventListener('click',e=>{if(e.target.id=='cmodal')custClose()});
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#cmodal').classList.contains('hidden')&&$('#modal').classList.contains('hidden')&&$('#smodal').classList.contains('hidden')&&$('#fmodal').classList.contains('hidden'))custClose()});
 function custDetail(k){const c=custList().find(x=>x.k===k);if(!c){custClose();return}
