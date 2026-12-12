@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>try{if(localStorage.getItem("aj_theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
+<script>try{if(localStorage.getItem("aj_sess"))document.documentElement.classList.add("has-sess")}catch(e){}</script>
+<style>html.has-sess #login{display:none!important}</style>
 <title>Amerta Jaya Teknik – Dashboard Sewa Alat</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDAiIHI9IjEwMCIgZmlsbD0iIzBDMTAxNCIvPjxwb2x5Z29uIHBvaW50cz0iODQuOTMsMjIuNDUgODguNzksOC42OSAxMTEuMjEsOC42OSAxMTUuMDcsMjIuNDUgMTI1LjcyLDI1LjMwIDEzNS45NSwxNS4zMSAxNTUuMzcsMjYuNTMgMTUxLjgzLDQwLjM4IDE1OS42Miw0OC4xNyAxNzMuNDcsNDQuNjMgMTg0LjY5LDY0LjA1IDE3NC43MCw3NC4yOCAxNzcuNTUsODQuOTMgMTkxLjMxLDg4Ljc5IDE5MS4zMSwxMTEuMjEgMTc3LjU1LDExNS4wNyAxNzQuNzAsMTI1LjcyIDE4NC42OSwxMzUuOTUgMTczLjQ3LDE1NS4zNyAxNTkuNjIsMTUxLjgzIDE1MS44MywxNTkuNjIgMTU1LjM3LDE3My40NyAxMzUuOTUsMTg0LjY5IDEyNS43MiwxNzQuNzAgMTE1LjA3LDE3Ny41NSAxMTEuMjEsMTkxLjMxIDg4Ljc5LDE5MS4zMSA4NC45MywxNzcuNTUgNzQuMjgsMTc0LjcwIDY0LjA1LDE4NC42OSA0NC42MywxNzMuNDcgNDguMTcsMTU5LjYyIDQwLjM4LDE1MS44MyAyNi41MywxNTUuMzcgMTUuMzEsMTM1Ljk1IDI1LjMwLDEyNS43MiAyMi40NSwxMTUuMDcgOC42OSwxMTEuMjEgOC42OSw4OC43OSAyMi40NSw4NC45MyAyNS4zMCw3NC4yOCAxNS4zMSw2NC4wNSAyNi41Myw0NC42MyA0MC4zOCw0OC4xNyA0OC4xNyw0MC4zOCA0NC42MywyNi41MyA2NC4wNSwxNS4zMSA3NC4yOCwyNS4zMCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjEwMCIgY3k9IjEwMCIgcj0iNjciIGZpbGw9IiMwQzEwMTQiLz48Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDAiIHI9IjU5IiBmaWxsPSIjMEMxMDE0IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBvbHlsaW5lIHBvaW50cz0iMTAwLjAwLDUwLjAwIDkyLjM1LDYzLjI2IDg2LjU5LDY0Ljg0IDkxLjc1LDcyLjcxIDgyLjM1LDcyLjE5IDg3LjUwLDgwLjA3IDc4LjEwLDc5LjU1IDgzLjI2LDg3LjQyIDczLjg2LDg2LjkwIDc5LjAyLDk0Ljc4IDY5LjYyLDk0LjI2IDc0Ljc3LDEwMi4xMyA2NS4zOCwxMDEuNjEgNzAuNTMsMTA5LjQ4IDYxLjEzLDEwOC45NiA2Mi42NSwxMTQuNzQgNTUuMDAsMTI4LjAwIi8+PHBvbHlsaW5lIHBvaW50cz0iMTAwLjAwLDUwLjAwIDEwNy42NSw2My4yNiAxMDYuMTMsNjkuMDQgMTE1LjUzLDY4LjUyIDExMC4zOCw3Ni4zOSAxMTkuNzcsNzUuODcgMTE0LjYyLDgzLjc0IDEyNC4wMiw4My4yMiAxMTguODYsOTEuMTAgMTI4LjI2LDkwLjU4IDEyMy4xMCw5OC40NSAxMzIuNTAsOTcuOTMgMTI3LjM1LDEwNS44MSAxMzYuNzUsMTA1LjI5IDEzMS41OSwxMTMuMTYgMTM3LjM1LDExNC43NCAxNDUuMDAsMTI4LjAwIi8+PHBvbHlsaW5lIHBvaW50cz0iNTUuMDAsMTI4LjAwIDcwLjMwLDEyOC4wMCA3NC41NCwxMzIuMjAgNzguNzksMTIzLjgwIDgzLjAzLDEzMi4yMCA4Ny4yNywxMjMuODAgOTEuNTEsMTMyLjIwIDk1Ljc2LDEyMy44MCAxMDAuMDAsMTMyLjIwIDEwNC4yNCwxMjMuODAgMTA4LjQ5LDEzMi4yMCAxMTIuNzMsMTIzLjgwIDExNi45NywxMzIuMjAgMTIxLjIxLDEyMy44MCAxMjUuNDYsMTMyLjIwIDEyOS43MCwxMjguMDAgMTQ1LjAwLDEyOC4wMCIvPjwvZz48L3N2Zz4=">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -536,6 +538,209 @@ html.dark #dash #search,html.dark #dash main input[type=search]{background-image
  #cbox{padding:16px!important;width:100%!important;max-width:100%!important;margin-top:0!important}
  #cbox table{font-size:12px}
  #cbox th,#cbox td{padding-right:6px}
+}
+</style>
+<style id="fix-mobile-v15">
+/* ===== MOBILE V15: skala huruf seragam + tata letak rapi (hanya layar HP) ===== */
+@media screen and (max-width:767px){
+ :root{--fs-title:20px;--fs-item:15px;--fs-body:14px;--fs-sub:13px;--fs-meta:12px;--sp:12px}
+ html,body{overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+ html body{font-size:var(--fs-body);line-height:1.45}
+ #dash,#cmodal,#fmodal{line-height:1.45}
+
+ /* --- skala huruf: semua ukuran acak disatukan --- */
+ #dash .text-xs,#dash [class*="text-[10px]"],#dash [class*="text-[11px]"],#dash [class*="text-[12px]"],
+ #cmodal .text-xs,#cmodal [class*="text-[10px]"],#cmodal [class*="text-[11px]"],
+ #fmodal .text-xs{font-size:var(--fs-meta)!important;line-height:1.4!important}
+ #dash .text-sm,#cmodal .text-sm,#fmodal .text-sm{font-size:var(--fs-body)!important;line-height:1.45!important}
+ #dash .text-base,#dash .text-lg,#cmodal .text-base,#cmodal .text-lg{font-size:var(--fs-item)!important;line-height:1.35!important}
+ #dash .text-xl,#cmodal .text-xl,#fmodal .text-xl{font-size:17px!important;line-height:1.3!important}
+ #dash .text-2xl,#dash .text-3xl,#cmodal .text-2xl{font-size:var(--fs-title)!important;line-height:1.25!important}
+
+ /* judul halaman & judul bagian: satu ukuran */
+ html body #dash .pagehead h1,
+ html body #dash main section h2,
+ html body #dash main section h2.text-2xl,
+ html body #dash main section.bg-white h2:first-of-type{font-size:var(--fs-title)!important;line-height:1.25!important;font-weight:800;letter-spacing:-.01em}
+ html body #dash main section h3,#dash main h3.text-lg{font-size:var(--fs-item)!important;font-weight:700}
+ html body #dash main h4{font-size:var(--fs-body)!important}
+ /* deskripsi di bawah judul */
+ #dash .pagehead p,#dash main section h2+p,#dash main section>div>div>p.text-slate-500{font-size:var(--fs-sub)!important;line-height:1.4!important;margin-top:2px}
+
+ /* --- kepala bagian: judul di atas, kontrol di bawah, lebar penuh --- */
+ #dash main section>div.flex.flex-wrap.justify-between{flex-direction:column;align-items:stretch!important;gap:10px!important;margin-bottom:12px!important}
+ #dash main section>div.flex.flex-wrap.justify-between>div:last-child{width:100%}
+ #dash main section .flex.flex-wrap.items-center.gap-2{gap:8px!important}
+ #dash main section .flex-wrap>.btn:not(.hidden){flex:1 1 calc(50% - 4px)}
+ #dash main section .flex-wrap>input,#dash main section .flex-wrap>select{flex:1 1 100%!important}
+ #invoice .flex.items-center.gap-2{flex-wrap:wrap;width:100%}
+ #apiState{font-size:var(--fs-meta)!important;flex:1 1 100%;text-align:center;padding:8px 12px!important}
+
+ /* --- tombol seragam --- */
+ html body #dash main .btn,html body #dash main button.btn.text-xs,html body #dash main button.btn.text-sm,
+ html body .btn-p,html body .btn-o{font-size:13.5px!important;font-weight:600;line-height:1.2;border-radius:12px}
+ #dash main .btn.rounded-full{border-radius:999px}
+ #invTabSewa,#invTabServis{flex:1;min-height:42px;justify-content:center}
+ #invTabSewa,#invTabServis{font-size:13.5px!important}
+
+ /* --- lencana / status --- */
+ #dash .rounded-full.font-bold,#dash .rounded-full.font-semibold,#cmodal .rounded-full.font-bold{font-size:var(--fs-meta)!important;line-height:1.3;padding:3px 10px!important;white-space:nowrap}
+
+ /* --- ringkasan angka --- */
+ #dash .stat-h{font-size:var(--fs-meta)!important;line-height:1.3;min-height:30px;align-items:flex-start}
+ #dash .stat-v{font-size:22px!important;line-height:1.15}
+ #dash .stat-v small,#dash .stat-s{font-size:var(--fs-meta)!important}
+ #dash .stat{display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+
+ /* kotak ringkasan kecil (kalender & pengeluaran) */
+ #calSum,#expSum{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;margin-bottom:14px!important}
+ #calSum>div,#expSum>div{min-width:0;padding:10px 12px!important;border-radius:14px!important}
+ #calSum p,#expSum p{font-size:var(--fs-meta)!important;line-height:1.3;margin-bottom:2px}
+ #calSum b,#expSum b{display:block;font-size:var(--fs-body)!important;line-height:1.3;overflow-wrap:anywhere}
+
+ /* --- katalog alat: kartu seragam --- */
+ #cards{gap:14px!important}
+ #cards>div{border-radius:18px!important}
+ #cards>div>div:first-child{height:156px!important;font-size:3.5rem}
+ #cards>div>div:last-child{padding:14px!important}
+ #cards h3{font-size:var(--fs-item)!important;line-height:1.3;font-weight:700}
+ #cards p.text-xl{font-size:17px!important;margin-top:6px!important}
+ #cards p.text-xl span{font-size:var(--fs-sub)!important}
+ #cards p.text-xs{font-size:var(--fs-meta)!important}
+ #cards .btn{margin-top:12px!important;min-height:44px;font-size:14px!important}
+ #cards>div>div:first-child>span.absolute{font-size:var(--fs-meta)!important;padding:3px 10px!important}
+
+ /* --- kartu penyewa & servis --- */
+ #custGrid>button,#srows>button{padding:14px!important;border-radius:16px!important;font-size:var(--fs-body)}
+ #custGrid b,#srows b{font-size:var(--fs-item);font-weight:700}
+ #custGrid p,#srows p{font-size:var(--fs-sub)}
+ #custGrid span.text-xs,#srows span.text-xs{font-size:var(--fs-meta)!important}
+
+ /* --- tabel jadi kartu: baris label–nilai rata & seragam --- */
+ #dash main tbody tr:not(.hidden):not([hidden]){padding:12px 14px!important;margin:0 0 12px!important;border-radius:16px}
+ #dash main tbody td{font-size:var(--fs-body)!important;line-height:1.4;padding:6px 0!important}
+ #dash main tbody td::before{font-size:var(--fs-meta)!important;font-weight:600;max-width:40%;line-height:1.3}
+ #dash main tbody td>span.text-xs,#dash main tbody td>.text-xs{font-size:var(--fs-meta)!important}
+ #dash main tbody td:first-child{font-size:var(--fs-item)!important;font-weight:700;padding:0 0 8px!important;margin-bottom:4px}
+ #dash main tbody td br{display:none}
+ #dash main tbody td>span.text-xs.text-slate-400{margin-left:6px}
+ /* tombol aksi: grid 2 kolom, ukuran sama */
+ #dash main tbody td:last-child:not([data-label]){display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important;padding-top:10px!important;margin-top:4px;border-top:1px dashed var(--g-line)}
+ #dash main tbody td:last-child:not([data-label])>*{width:100%;min-height:40px;font-size:13px!important;padding:.4rem .5rem!important}
+ /* baris folder penyewa di tabel invoice */
+ #dash main tbody td[colspan]{padding:2px 0!important}
+ #dash main tbody td[colspan] b{font-size:var(--fs-item)}
+ #dash main tbody tr[data-k]{padding:12px 14px!important}
+
+ /* --- kalender: petak rata & angka seragam --- */
+ #calTitle{font-size:var(--fs-item)!important;margin-bottom:8px!important}
+ #kalender .grid.grid-cols-7{gap:4px!important}
+ #kalender .grid.grid-cols-7>span{font-size:11px!important;font-weight:700}
+ #calGrid .cal-day{min-height:0!important;aspect-ratio:1/1.1;padding:5px!important;border-radius:10px!important;align-items:flex-start;overflow:hidden}
+ #calGrid .cal-day>span:first-child{font-size:13px!important;line-height:1}
+ #calGrid .cal-day>span:not(:first-child){font-size:10.5px!important;line-height:1.15;font-weight:700}
+ #calGrid .cal-day>span.hidden{display:none!important}
+ #calMonth{flex:1 1 0!important;min-width:0;text-align:center;font-size:16px!important}
+ #kalender button[aria-label]{flex:none;width:44px!important;height:44px!important}
+
+ /* --- modal & form: ukuran huruf selaras --- */
+ #fform{padding:18px!important;border-radius:20px!important}
+ #fform h3{font-size:17px!important;margin-bottom:12px!important}
+ #fform label{font-size:var(--fs-sub)!important}
+ #fform input,#fform select,#fform textarea{font-size:16px!important;min-height:44px}
+ #fform .btn{min-height:44px;font-size:14px!important}
+ #cbox{padding:16px!important}
+ #cbox h3{font-size:17px!important}
+ #cbox .grid.sm\:grid-cols-2,#cbox .grid{gap:12px!important}
+ #cbox table{font-size:var(--fs-sub)!important}
+ #cbox .btn{font-size:var(--fs-sub)!important}
+
+ /* invoice (modal): muat layar, huruf teratur */
+ #inv{padding:16px!important;font-size:var(--fs-sub);overflow-x:auto}
+ #inv>div:first-child{flex-direction:column;gap:12px}
+ #inv>div:first-child>div.text-right{text-align:left!important}
+ #inv .text-2xl{font-size:var(--fs-title)!important}
+ #inv h3{font-size:var(--fs-item)!important}
+ #inv .text-xs{font-size:var(--fs-meta)!important}
+ #inv table{font-size:var(--fs-sub)}
+
+ /* toast tidak menutupi dock navigasi */
+ .fixed.bottom-6.right-6{left:12px!important;right:12px!important;bottom:calc(84px + env(safe-area-inset-bottom,0px))!important;text-align:center}
+ /* footer */
+ #dash footer{font-size:var(--fs-meta)!important;padding:0 8px 8px;line-height:1.5}
+}
+
+@media screen and (max-width:767px){
+ /* ikon cari tampil di semua kolom pencarian */
+ #dash main input[type=search],#dash #search{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232F6BD8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.6-3.6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:14px 50%!important;background-size:18px 18px!important;padding-left:2.7rem!important;text-overflow:ellipsis}
+ html.dark #dash main input[type=search],html.dark #dash #search{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239CC2FF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.6-3.6'/%3E%3C/svg%3E")!important}
+ #dash input::placeholder{font-size:14px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+
+ /* baris pesan kosong & baris folder: bukan kartu berjudul */
+ #dash main tbody td[colspan]{display:block!important;width:100%;text-align:left!important;border:0!important;margin:0!important;font-weight:500;font-size:var(--fs-body)!important;color:var(--g-mut)}
+ #dash main tbody td[colspan]>div{width:100%}
+ #dash main tbody td[colspan] .flex.flex-wrap{flex-direction:row;align-items:center;justify-content:space-between;gap:8px 10px}
+ #dash main tbody td[colspan] .flex.flex-wrap>div:first-child{flex:1 1 100%;display:flex;align-items:center;gap:8px;min-width:0}
+ #dash main tbody td[colspan] .flex.flex-wrap>div:first-child b{flex:1;min-width:0;color:var(--g-ink)}
+ #dash main tbody td[colspan] .flex.flex-wrap>div:last-child{flex:1 1 100%;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+ #dash main tbody td[colspan] .flex.flex-wrap>div:last-child>b{font-size:var(--fs-item)}
+
+ /* tombol bagian invoice sama lebar */
+ #invoice .flex.items-center.gap-2>.btn{flex:1 1 calc(50% - 4px)}
+
+ /* katalog: tombol aksi & filter rapi */
+ #filters{display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important;overflow:visible!important;width:100%;margin:0!important;padding:0!important}
+ #filters>button{white-space:normal!important;min-height:42px;padding:.5rem .6rem!important;font-size:13.5px!important;border-radius:12px!important}
+ #cards>div>div:first-child button.absolute{width:34px!important;height:34px!important;border-radius:50%!important;padding:0!important;min-height:0!important}
+
+ /* kalender: panah – bulan – panah dalam satu baris */
+ #kalender .flex.flex-wrap.items-center.gap-2{display:grid!important;grid-template-columns:44px 1fr 44px;gap:8px!important;width:100%}
+ #kalender .flex.flex-wrap.items-center.gap-2>.btn:last-child{grid-column:1/-1}
+ #kalender .flex.flex-wrap.items-center.gap-2>button[aria-label]{width:44px!important;padding:0!important}
+ #calMonth{grid-column:auto;width:100%!important}
+ #calGrid{grid-auto-rows:58px}
+ #calGrid .cal-day{aspect-ratio:auto!important;height:58px;justify-content:flex-start;gap:2px}
+ #calGrid .cal-day>span:not(:first-child){max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:auto}
+}
+
+@media screen and (max-width:767px){
+ /* ikon cari: menang atas aturan .bg-slate-100 { background: initial } */
+ html body #dash main input[type=search][id],html body #dash input#search{background-color:var(--g-in)!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232F6BD8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.6-3.6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:14px 50%!important;background-size:18px 18px!important}
+ html.dark body #dash main input[type=search][id],html.dark body #dash input#search{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239CC2FF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.6-3.6'/%3E%3C/svg%3E")!important}
+ /* folder penyewa: nama satu baris penuh, jumlah invoice di bawahnya */
+ #dash main tbody td[colspan] .flex.flex-wrap>div:first-child{flex-wrap:wrap}
+ #dash main tbody td[colspan] .flex.flex-wrap>div:first-child b{flex:1 1 calc(100% - 34px)}
+ #dash main tbody td[colspan] .flex.flex-wrap>div:first-child>span{flex:1 1 100%;padding-left:28px;margin-top:-4px}
+}
+
+@media screen and (max-width:767px){
+ /* nama panjang boleh turun baris, tidak dipotong "..." */
+ #dash main tbody td[colspan] b.truncate,#custGrid b.truncate,#srows b.truncate,#custGrid p.truncate,#srows p.truncate{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere}
+ #custGrid .truncate,#srows .truncate{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+}
+
+@media screen and (max-width:767px){
+ #calGrid .cal-day{height:58px!important;min-height:58px!important;max-height:58px!important}
+}
+
+@media screen and (max-width:767px){
+ #dash main tbody td[colspan] .flex.flex-wrap>div:first-child b{flex:1 1 0!important;min-width:0}
+ /* isi sel yang punya beberapa bagian (mis. "3 hari" + lencana) tetap rata kanan */
+ #dash main tbody td[data-label]:not(:first-child){justify-content:flex-end;gap:8px;flex-wrap:nowrap}
+ #dash main tbody td[data-label]:not(:first-child)::before{margin-right:auto}
+}
+
+@media screen and (max-width:767px){
+ #dash main tbody td[colspan] .flex.flex-wrap>div{width:100%!important;max-width:100%!important}
+ #dash main tbody td[colspan] .flex.flex-wrap>div:first-child{flex:0 0 100%!important}
+ #dash main tbody td[colspan] .flex.flex-wrap{width:100%}
+}
+
+@media screen and (max-width:767px){
+ /* baris folder/pesan kosong adalah sel tunggal: jangan ikut aturan grid tombol aksi */
+ html body #dash main tbody tr td[colspan]:last-child:not([data-label]){display:block!important;grid-template-columns:none;border-top:0!important;margin:0!important;padding:2px 0!important}
+ html body #dash main tbody tr td[colspan]:last-child:not([data-label])>*{min-height:0;width:auto;font-size:inherit!important;padding:0!important}
+ html body #dash main tbody tr td[colspan]:last-child:not([data-label])>div{width:100%!important}
 }
 </style>
 </head>
@@ -1234,6 +1439,7 @@ $('#loginBtn').onclick=async()=>{
     if(!acc){cred=null;fade($('#loader'),false);return msg('#err','Nama/email atau password salah.')}
   }
   msg('#err','');if(acc.pw!==p){acc.pw=p;saveUsers()}me=acc;
+  LS.s('aj_sess',{email:u,h:h,t:Date.now()});
   dbReady=!!(r&&r.ok);
   syncMsg=quick?'':(!r?'Server Google Sheets tidak terjangkau. Data hanya tersimpan di perangkat ini.':(!r.ok?'Sinkron gagal ('+(r.error||'?')+'). Data hanya tersimpan di perangkat ini.':''));
   if(dbReady&&!r.init)doPush();
@@ -1251,7 +1457,40 @@ $('#loginBtn').onclick=async()=>{
   }
   }finally{btn.disabled=false}
 };
-$('#logout').onclick=()=>{if(dirty)doPush();cred=null;dbReady=false;me=null;document.body.dataset.role='';$('#pass').value='';show($('#dash'),false);show($('#login'),true)};
+$('#logout').onclick=()=>{if(dirty)doPush();try{localStorage.removeItem('aj_sess')}catch(e){}document.documentElement.classList.remove('has-sess');cred=null;dbReady=false;me=null;document.body.dataset.role='';$('#pass').value='';show($('#dash'),false);show($('#login'),true)};
+/* PULIHKAN SESI: saat halaman di-refresh (PC / HP) tetap masuk dan langsung sinkron ulang dengan API */
+async function restoreSession(){
+  let sess=null;try{sess=JSON.parse(localStorage.getItem('aj_sess'))}catch(e){}
+  const back=()=>{try{localStorage.removeItem('aj_sess')}catch(e){}cred=null;document.documentElement.classList.remove('has-sess');fade($('#loader'),false)};
+  if(!sess||!sess.email||!sess.h){document.documentElement.classList.remove('has-sess');return}
+  try{await ready}catch(e){}
+  const u=String(sess.email).toLowerCase();cred={email:u,h:sess.h};
+  const find=()=>users.find(x=>(String(x.email).toLowerCase()==u||String(x.nama).trim().toLowerCase()==u)&&x.h==sess.h);
+  let acc=find(),r=null;
+  if(!acc){
+    fade($('#loader'),true);
+    try{r=await cloudPull()}catch(e){r=null}
+    if(!r||!r.ok){return back()}
+    acc=find();if(!acc)return back();
+  }
+  me=acc;dbReady=!!(r&&r.ok);warned=false;document.body.dataset.role=acc.role;refreshMe();
+  show($('#dash'),true);show($('#login'),false);
+  counters();loadData();servisRows();userRows();calRender();
+  setTimeout(()=>fade($('#loader'),false),120);
+  apiState(dbReady);
+  /* tarik data terbaru dari API (Google Sheets) setiap kali halaman dibuka / di-refresh */
+  const syncNow=()=>cloudPull().then(r2=>{
+    if(!cred||cred.email!==u)return;
+    if(!r2.ok&&/LOGIN/.test(r2.error||'')){toast('Password sudah diubah di server. Silakan masuk lagi.',1);$('#logout').onclick();return}
+    dbReady=!!r2.ok;
+    if(r2.ok){if(r2.init)refreshAll();else doPush();apiState(true)}
+    else{apiState(false);toast('Sinkron gagal ('+(r2.error||'?')+'). Data hanya tersimpan di perangkat ini.',1)}
+  }).catch(()=>{apiState(false);toast('Server Google Sheets tidak terjangkau. Data hanya tersimpan di perangkat ini.',1)});
+  syncNow();
+  /* HP: saat tab dibuka lagi dari background, sinkron ulang */
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cred&&!dirty)syncNow()});
+}
+restoreSession();
 $('#burger').onclick=()=>$('#side').classList.toggle('-translate-x-full');
 $$('.nav').forEach(a=>a.onclick=()=>{$$('.nav').forEach(x=>x.classList.remove('on'));a.classList.add('on');$('#side').classList.add('-translate-x-full');
   const t=$(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth'});return false});
@@ -1324,7 +1563,7 @@ function calRender(){const g=$('#calGrid');if(!g)return;
   const first=(new Date(calY,calM,1).getDay()+6)%7,days=new Date(calY,calM+1,0).getDate(),tk=dkey(new Date());let h='';
   for(let i=0;i<first;i++)h+='<div></div>';
   for(let d=1;d<=days;d++){const k=calY+'-'+calM+'-'+d,ls=by.get(k)||[],n=ls.length,sum=ls.reduce((a,i)=>a+calc(invs[i]).tot,0),sel=k===calSel,sn=(sv.get(k)||[]).length;
-    h+=`<button onclick="calPick('${k}')" class="cal-day min-h-[62px] sm:min-h-[84px] p-1.5 sm:p-2 rounded-xl text-left flex flex-col ${sel?'bg-[#F59E0B] text-[#0F172A]':n?'bg-amber-50 hover:bg-amber-100':'bg-slate-50 hover:bg-slate-100'} ${k===tk?'ring-2 ring-[#F59E0B]':''}" aria-label="Tanggal ${d}, ${n} invoice"><span class="text-sm font-bold">${d}</span>${n?`<span class="mt-auto text-[10px] sm:text-xs font-bold leading-tight">${n} inv</span><span class="hidden sm:block text-[10px] ${sel?'':'text-slate-500'} leading-tight">${rpk(sum)}</span>`:(sn?`<span class="mt-auto text-[10px] leading-tight">Servis ${sn}</span>`:'')}</button>`}
+    h+=`<button onclick="calPick('${k}')" class="cal-day min-h-[62px] sm:min-h-[84px] p-1.5 sm:p-2 rounded-xl text-left flex flex-col ${sel?'bg-[#F59E0B] text-[#0F172A]':n?'bg-amber-50 hover:bg-amber-100':'bg-slate-50 hover:bg-slate-100'} ${k===tk?'ring-2 ring-[#F59E0B]':''}" aria-label="Tanggal ${d}, ${n} invoice"><span class="text-sm font-bold">${d}</span>${n?`<span class="mt-auto text-[10px] sm:text-xs font-bold leading-tight">${n} inv</span><span class="hidden sm:block text-[10px] ${sel?'':'text-slate-500'} leading-tight">${rpk(sum)}</span>`:(sn?`<span class="mt-auto text-[10px] leading-tight">${sn} srv</span>`:'')}</button>`}
   g.innerHTML=h;
   const dt=$('#calDetail');
   if(calSel){const p=calSel.split('-').map(Number),dd=new Date(p[0],p[1],p[2]),ls=by.get(calSel)||[],ss=sv.get(calSel)||[];
@@ -1584,6 +1823,27 @@ function lab(t){var h=[].map.call(t.querySelectorAll('thead th'),function(x){ret
 t.querySelectorAll('tbody tr').forEach(function(r){var i=0;[].forEach.call(r.children,function(c){if(c.colSpan>1){i+=c.colSpan;return}if(!c.dataset.label&&h[i])c.dataset.label=h[i];i++})})}
 function run(){main.querySelectorAll('table').forEach(lab)}
 new MutationObserver(function(){clearTimeout(w);w=setTimeout(run,60)}).observe(main,{childList:true,subtree:true});run()})();
+</script>
+<script>
+/* beri label kolom pada tiap sel tabel supaya tampilan kartu di HP punya keterangan (Proyek, Barang, Total, dst.) */
+(function(){
+  function label(root){
+    root.querySelectorAll('table').forEach(function(t){
+      var hs=[].map.call(t.querySelectorAll('thead th'),function(th){return th.textContent.replace(/\s+/g,' ').trim()});
+      if(!hs.length)return;
+      t.querySelectorAll('tbody tr').forEach(function(tr){
+        var c=tr.children;if(c.length<2)return;
+        for(var i=0;i<c.length;i++){var td=c[i];if(td.tagName!=='TD'||td.hasAttribute('colspan'))continue;
+          if(hs[i]&&td.getAttribute('data-label')!==hs[i])td.setAttribute('data-label',hs[i])}
+      });
+    });
+  }
+  var ids=['rows','expRows','urows','calDetail'],t=null;
+  function run(){ids.forEach(function(id){var e=document.getElementById(id);if(e)label(e.tagName==='TBODY'?e.closest('table').parentNode:e)})}
+  var mo=new MutationObserver(function(){clearTimeout(t);t=setTimeout(run,0)});
+  ids.forEach(function(id){var e=document.getElementById(id);if(e)mo.observe(e,{childList:true,subtree:true})});
+  run();
+})();
 </script>
 </body>
 </html>
