@@ -745,6 +745,124 @@ html.dark #dash #search,html.dark #dash main input[type=search]{background-image
  html body #dash main tbody tr td[colspan]:last-child:not([data-label])>div{width:100%!important}
 }
 </style>
+<style id="theme-v16">
+/* ===== TEMA V16: satu palet selaras — biru sebagai aksi utama, warna lain hanya untuk status ===== */
+:root{
+ --c-pri:#2563EB;--c-pri-h:#1D4ED8;--c-soft:#E6EEFD;--c-soft-ink:#1E40AF;--c-soft-line:rgba(37,99,235,.28);
+ --c-ok-bg:#DDF4E8;--c-ok:#0F6B3E;--c-bad-bg:#FCE4E4;--c-bad:#B42318;--c-warn-bg:#FDF0C8;--c-warn:#8A4B08;
+ --g-ink:#0F1B33;--g-mut:#52617A;--g-acc:#2563EB;--g-in:#F2F5FA;--g-card:rgba(255,255,255,.96);
+ --g-line:rgba(15,27,51,.11);--g-panel:rgba(255,255,255,.5);--g-rail:rgba(255,255,255,.92);
+ --g-sh:0 14px 34px -18px rgba(15,27,51,.32)
+}
+html.dark{
+ --c-pri:#3566DD;--c-pri-h:#4F7FEA;--c-soft:rgba(91,141,239,.18);--c-soft-ink:#B5CDFF;--c-soft-line:rgba(130,170,255,.35);
+ --c-ok-bg:rgba(52,211,153,.16);--c-ok:#7EE2B8;--c-bad-bg:rgba(248,113,113,.17);--c-bad:#FFB4B4;--c-warn-bg:rgba(251,191,36,.17);--c-warn:#FCD679;
+ --g-ink:#EEF3FB;--g-mut:#A3B4CF;--g-acc:#5B8DEF;--g-in:rgba(0,0,0,.26);--g-card:rgba(255,255,255,.06);
+ --g-line:rgba(255,255,255,.13);--g-panel:rgba(255,255,255,.03);--g-rail:rgba(20,30,50,.94);
+ --g-sh:0 16px 36px -18px rgba(0,0,0,.7)
+}
+/* latar: tenang, tanpa aurora warna-warni */
+html body{background:linear-gradient(180deg,#EDF2F9 0%,#DFE8F4 100%)!important;background-attachment:fixed!important}
+html.dark body{background:linear-gradient(180deg,#111C30 0%,#0A111E 100%)!important;background-attachment:fixed!important}
+html.dark body::before{opacity:.18!important}
+.plx i:nth-child(1){background:radial-gradient(circle,rgba(59,115,232,.35),transparent 65%)!important}
+.plx i:nth-child(2){background:radial-gradient(circle,rgba(99,140,230,.25),transparent 65%)!important}
+.plx i:nth-child(3){background:radial-gradient(circle,rgba(80,150,220,.22),transparent 65%)!important}
+html:not(.dark) .plx i{opacity:.4!important}
+.amerta-bg{opacity:.4}
+html.dark .amerta-bg{opacity:.55}
+
+/* kartu: lebih solid, bayangan tipis (teks terbaca jelas) */
+html body #dash main .bg-white,html body #dash main section.bg-white,html body #dash .stat{box-shadow:0 8px 22px -16px rgba(15,27,51,.3)}
+html body #dash main .bg-white:not(section):hover,html body #dash .stat:hover{transform:none;box-shadow:0 10px 26px -16px rgba(15,27,51,.4)}
+html body #dash .stat-h svg{background:var(--c-soft);color:var(--c-pri)}
+html.dark body #dash .stat-h svg{color:var(--c-soft-ink)}
+html body #dash .stat.key{background:linear-gradient(140deg,#2F6FEB,#1E4FBF)!important}
+html body #dash .stat-v{color:var(--g-ink)}
+html body #dash .stat.key .stat-v{color:#fff}
+
+/* TOMBOL AKSI UTAMA: semua jadi biru (sebelumnya oranye & hitam bercampur) */
+html body button.bg-\[\#F59E0B\],html body a.bg-\[\#F59E0B\],
+html body #dash main button.bg-\[\#0F172A\]:not(.f):not(#invTabSewa):not(#invTabServis),
+html body #cmodal button.bg-\[\#0F172A\],html body #fmodal button.bg-\[\#F59E0B\]{
+ background:var(--c-pri)!important;color:#fff!important;border:1px solid transparent!important;box-shadow:0 6px 14px -8px rgba(37,99,235,.7)}
+html body button.bg-\[\#F59E0B\]:hover,html body #dash main button.bg-\[\#0F172A\]:not(.f):not(#invTabSewa):not(#invTabServis):hover{background:var(--c-pri-h)!important}
+html body button.bg-\[\#F59E0B\].text-\[\#0F172A\]{color:#fff!important}
+html body #dash main .btn-p{background:var(--c-pri)!important;color:#fff!important}
+html body #dash main .btn-p:hover{background:var(--c-pri-h)!important}
+/* tombol sekunder */
+html body #dash main button.bg-white,html body #dash main .btn-o,html body #fmodal button.border:not(.bg-\[\#F59E0B\]),html body #cmodal button.border{
+ background:var(--g-in)!important;color:var(--g-ink)!important;border:1px solid var(--g-line)!important;box-shadow:none}
+html body #dash main button.bg-white:hover,html body #dash main .btn-o:hover{border-color:var(--c-soft-line)!important;background:var(--c-soft)!important}
+/* filter & tab terpilih: biru lembut (beda dari tombol aksi solid) */
+html body #dash main .f.bg-\[\#0F172A\],html body #dash main #invTabSewa.bg-\[\#0F172A\],html body #dash main #invTabServis.bg-\[\#0F172A\]{
+ background:var(--c-soft)!important;color:var(--c-soft-ink)!important;border:1px solid var(--c-soft-line)!important;font-weight:700;box-shadow:none!important}
+/* tombol Edit / Diskon (dulu oranye muda) → biru lembut; Hapus tetap merah lembut */
+html body button.bg-amber-50,html body button.bg-amber-100{background:var(--c-soft)!important;color:var(--c-soft-ink)!important;border:1px solid var(--c-soft-line)!important}
+html body button.bg-red-50{background:var(--c-bad-bg)!important;color:var(--c-bad)!important;border:1px solid rgba(180,35,24,.22)!important}
+html.dark body button.bg-red-50{border-color:rgba(255,160,160,.3)!important}
+
+/* LENCANA STATUS: hijau = lunas/siap, merah = belum/terlambat, kuning = peringatan */
+html body #dash .bg-emerald-100,html body #cmodal .bg-emerald-100,html body #dash .bg-emerald-50{background:var(--c-ok-bg)!important;color:var(--c-ok)!important}
+html body #dash .text-emerald-700,html body #dash .text-emerald-600,html body #cmodal .text-emerald-700{color:var(--c-ok)!important}
+html body #dash .bg-red-100,html body #cmodal .bg-red-100{background:var(--c-bad-bg)!important;color:var(--c-bad)!important}
+html body #dash .text-red-700,html body #dash .text-red-600,html body #cmodal .text-red-700{color:var(--c-bad)!important}
+html body #dash span.bg-amber-100,html body #dash span.bg-amber-50{background:var(--c-warn-bg)!important;color:var(--c-warn)!important}
+html body #dash span.bg-emerald-500{background:#16A06A!important;color:#fff!important}
+html body #dash span.bg-amber-400{background:#E9A413!important;color:#2B1A00!important}
+html body #dash span.bg-red-500{background:#DC3B3B!important}
+
+/* aksen oranye lama → biru (ikon folder, peran admin, avatar, cincin fokus) */
+html body #dash .text-\[\#F59E0B\],html body #cmodal .text-\[\#F59E0B\]{color:var(--c-pri)!important}
+html.dark body #dash .text-\[\#F59E0B\],html.dark body #cmodal .text-\[\#F59E0B\]{color:var(--c-soft-ink)!important}
+html body #dash button.bg-\[\#0F172A\].text-\[\#F59E0B\],html body #dash span.bg-\[\#0F172A\].text-\[\#F59E0B\]{background:var(--c-soft)!important;color:var(--c-soft-ink)!important;border:1px solid var(--c-soft-line)!important;box-shadow:none!important}
+html body #dash #meAv{background:linear-gradient(135deg,#5B93F5,#2563EB)!important;color:#fff!important}
+html body #dash main [class*="ring-[#F59E0B]"]{--tw-ring-color:var(--c-pri)!important}
+html body #dash input:focus,html body #dash select:focus,html body #fmodal input:focus,html body #fmodal select:focus,html body #fmodal textarea:focus{outline:none!important;border-color:var(--c-pri)!important;box-shadow:0 0 0 3px rgba(37,99,235,.25)!important;--tw-ring-color:transparent!important}
+html body :is(button,a,[tabindex]):focus-visible{outline:2px solid var(--c-pri);outline-offset:2px}
+
+/* kalender */
+html body #calGrid .cal-day.bg-amber-50{background:var(--c-soft)!important;border:1px solid var(--c-soft-line)}
+html body #calGrid .cal-day.bg-slate-50{background:var(--g-in)!important;border:1px solid transparent}
+html body #calGrid .cal-day.bg-\[\#F59E0B\]{background:var(--c-pri)!important;color:#fff!important;box-shadow:0 6px 14px -8px rgba(37,99,235,.8)}
+html body #calGrid .cal-day.bg-\[\#F59E0B\] *{color:#fff!important}
+html body #calGrid .cal-day:hover{border-color:var(--c-soft-line)}
+html body #calGrid .cal-day[class*="ring-"]{box-shadow:inset 0 0 0 2px var(--c-pri)}
+
+/* chip kecil di kartu penyewa/servis: datar, tidak bertumpuk bayangan */
+html body #dash main #custGrid span.bg-white,html body #dash main #srows span.bg-white{background:var(--g-in)!important;border:1px solid var(--g-line)!important;border-radius:999px!important;box-shadow:none!important;backdrop-filter:none!important;padding:3px 10px!important;color:var(--g-ink)}
+html body #dash main #custGrid span.bg-\[\#0F172A\],html body #dash main #srows span.bg-\[\#0F172A\]{background:var(--c-soft)!important;color:var(--c-soft-ink)!important;border:1px solid var(--c-soft-line);border-radius:999px;box-shadow:none}
+html body #dash main #custGrid>button,html body #dash main #srows>button{background:var(--g-in)!important;border:1px solid var(--g-line)!important}
+html body #dash main #custGrid>button:hover,html body #dash main #srows>button:hover{background:var(--c-soft)!important;border-color:var(--c-soft-line)!important}
+
+/* tabel & judul */
+html body #dash main thead{background:var(--g-in)!important;color:var(--g-mut)!important}
+html body #dash main tbody tr:hover{background:var(--c-soft)!important}
+html body #dash main tr[data-k]{background:var(--g-in)!important}
+html body #dash main h1,html body #dash main h2,html body #dash main h3,html body #dash main h4{color:var(--g-ink)}
+html body #dash .text-slate-400{color:var(--g-mut)!important;opacity:.85}
+html body #dash .text-slate-600,html body #dash .text-slate-700{color:var(--g-ink)!important}
+html.dark body #dash main .bg-slate-50,html.dark body #dash main .bg-slate-100{background:var(--g-in)!important}
+
+/* status API */
+html body #apiState.bg-emerald-100{background:var(--c-ok-bg)!important;color:var(--c-ok)!important}
+html body #apiState.bg-amber-100{background:var(--c-warn-bg)!important;color:var(--c-warn)!important}
+html body #apiState.bg-slate-100{background:var(--g-in)!important;color:var(--g-mut)!important}
+
+/* panel peringatan sewa: tetap kuning/merah (memang peringatan), teks lebih kontras */
+html body #dash .od{background:var(--c-bad-bg)!important;border-color:rgba(180,35,24,.3)!important;color:var(--g-ink)}
+html body #dash .od.soon{background:var(--c-warn-bg)!important;border-color:rgba(138,75,8,.3)!important}
+html body #dash .od-t svg{color:var(--c-bad)}html body #dash .od.soon .od-t svg{color:var(--c-warn)}
+
+/* dock HP & rail PC: tombol aktif biru solid */
+html body #side .nav.on{background:var(--c-pri)!important;color:#fff!important;box-shadow:0 8px 18px -8px rgba(37,99,235,.8)!important}
+html body #side .nav.on svg{color:#fff}
+html body #side .side-out:hover{background:var(--c-bad-bg)!important;color:var(--c-bad)!important}
+
+/* login */
+html body #login #loginBtn,html body #login #regBtn{background:var(--c-pri)!important;color:#fff!important;box-shadow:0 10px 22px -12px rgba(37,99,235,.9)}
+html body #login .text-\[\#0F172A\]{color:var(--c-pri)!important}
+</style>
 </head>
 <body>
 
